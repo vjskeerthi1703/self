@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /about-us
+Disallow: /contact-us
+Disallow: /privacy-policy
+Disallow: /disclaimer
+Disallow: /affiliate-disclosure
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,6 @@
+{
+  "name": "GORGEOUS — Skin and Beauty Care",
+  "description": "Feel Confident, Feel Beautiful. Explore simple skincare, hair care and makeup guidance from GORGEOUS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

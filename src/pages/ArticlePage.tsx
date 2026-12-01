@@ -1,0 +1,295 @@
+import { ArrowLeft } from 'lucide-react';
+import { ArticleCard } from '../components/ArticleCard';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { EditorialImage } from '../components/EditorialImage';
+import { SectionTopicMedia } from '../components/SectionTopicMedia';
+import { BRAND_ASSETS } from '../data/categories';
+import { Link } from '../lib/router';
+import {
+  buildAbsoluteUrl,
+  createBreadcrumbSchema,
+  usePageSEO,
+  type BreadcrumbItem,
+} from '../lib/seo';
+import {
+  contentRepository,
+  getArticlePath,
+  getCategoryPath,
+} from '../services/contentRepository';
+import type { Article } from '../types/content';
+
+interface ArticlePageProps {
+  article: Article;
+}
+
+export function ArticlePage({ article }: ArticlePageProps) {
+  const category = contentRepository.getCategoryBySlug(article.category);
+  const relatedArticles = contentRepository.getRelatedArticles(article, 3);
+  const articlePath = getArticlePath(article);
+  const categoryPath = getCategoryPath(article.category);
+
+  const breadcrumbs: BreadcrumbItem[] = [
+    { label: 'Home', href: '/' },
+    { label: article.subcategoryPath[0], href: categoryPath },
+    ...article.subcategoryPath.slice(1).map((segment) => ({
+      label: segment,
+      href: categoryPath,
+    })),
+    { label: article.title },
+  ];
+
+  const allKeywords = [
+    article.keywords.primary,
+    article.keywords.secondary,
+    ...article.keywords.related,
+  ];
+
+  usePageSEO({
+    title: article.seoTitle,
+    description: article.metaDescription,
+    canonicalPath: articlePath,
+    ogType: 'article',
+    ogImage: article.coverImage,
+    keywords: allKeywords,
+    structuredData: [
+      createBreadcrumbSchema(breadcrumbs),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.metaDescription,
+        image: [buildAbsoluteUrl(article.coverImage)],
+        datePublished: article.publishedAt,
+        dateModified: article.publishedAt,
+        articleSection: article.subcategoryPath.join(' / '),
+        keywords: allKeywords.join(', '),
+        author: {
+          '@type': 'Organization',
+          name: 'GORGEOUS',
+          url: buildAbsoluteUrl('/'),
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'GORGEOUS',
+          logo: {
+            '@type': 'ImageObject',
+            url: buildAbsoluteUrl(BRAND_ASSETS.logo),
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': buildAbsoluteUrl(articlePath),
+        },
+      },
+    ],
+  });
+
+  const isLandscapeCover = article.coverAspect === 'landscape';
+
+  return (
+    <article className="bg-white">
+      {/* Article Top Header */}
+      <header className="bg-[#FAF6F1] border-b border-[#849087]/15">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
+          <Breadcrumbs items={breadcrumbs} />
+
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-[#435046]">
+              <span>{article.subcategoryPath.join(' → ')}</span>
+              <span aria-hidden="true" className="text-[#849087]">
+                ·
+              </span>
+              <span className="text-[#5C5955]">{article.readTimeMinutes} min read</span>
+            </div>
+
+            <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.15] text-[#1E1D1B] text-balance">
+              {article.title}
+            </h1>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Article Body */}
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        {/* Relevant Cover Image */}
+        <figure className="mb-10 sm:mb-12">
+          <div
+            className={`overflow-hidden rounded-2xl border border-[#849087]/20 bg-[#FAF6F1] ${
+              isLandscapeCover
+                ? 'aspect-[16/9] w-full'
+                : 'aspect-[4/3] w-full max-w-2xl mx-auto'
+            }`}
+          >
+            <EditorialImage
+              src={article.coverImage}
+              alt={article.coverImageAlt}
+              fallbackLabel={article.title}
+              loading="eager"
+              fetchPriority="high"
+              className={`h-full w-full object-cover ${article.coverObjectPosition || 'object-top'}`}
+            />
+          </div>
+          <figcaption className="mt-3 text-center font-editorial text-sm italic text-[#5C5955]">
+            {article.coverImageAlt}
+          </figcaption>
+        </figure>
+
+        {/* Introduction */}
+        <section aria-label="Introduction" className="mx-auto max-w-3xl space-y-4 pb-10 border-b border-[#849087]/20">
+          {article.introHeading && (
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E1D1B]">
+              {article.introHeading}
+            </h2>
+          )}
+          {article.introParagraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="text-base sm:text-[1.0625rem] leading-[1.8] text-[#2F2D2A]"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        {/* Article Sections: Two-Column Layout (90x90 square topic image LEFT, Heading + Content RIGHT) */}
+        <div className="mx-auto max-w-3xl divide-y divide-[#849087]/15">
+          {article.sections.map((section, index) => (
+            <section
+              key={section.id}
+              id={section.id}
+              aria-labelledby={`heading-${section.id}`}
+              className="py-8 sm:py-10 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7"
+            >
+              {/* LEFT column: fixed 90x90 square rounded topic visual */}
+              <div className="shrink-0 sm:pt-1">
+                <SectionTopicMedia section={section} stepNumber={index + 1} />
+              </div>
+
+              {/* RIGHT column: matching heading, paragraphs, and lists */}
+              <div className="min-w-0 flex-1 space-y-3.5">
+                <h2
+                  id={`heading-${section.id}`}
+                  className="font-editorial text-2xl sm:text-[1.75rem] font-semibold leading-snug text-[#1E1D1B]"
+                >
+                  {section.heading}
+                </h2>
+
+                {section.paragraphs.map((paragraph, pIdx) => (
+                  <p
+                    key={pIdx}
+                    className="text-[0.98rem] sm:text-base leading-[1.8] text-[#3A3835]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+
+                {section.listItems && section.listItems.length > 0 && (
+                  section.listType === 'ordered' ? (
+                    <ol className="list-decimal pl-5 space-y-2 pt-1 text-[0.98rem] sm:text-base leading-[1.75] text-[#3A3835]">
+                      {section.listItems.map((item, itemIdx) => (
+                        <li key={itemIdx} className="pl-1">
+                          <strong className="font-semibold text-[#1E1D1B]">
+                            {item.term}
+                          </strong>{' '}
+                          {item.description}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <ul className="list-disc pl-5 space-y-2 pt-1 text-[0.98rem] sm:text-base leading-[1.75] text-[#3A3835]">
+                      {section.listItems.map((item, itemIdx) => (
+                        <li key={itemIdx} className="pl-1">
+                          <strong className="font-semibold text-[#1E1D1B]">
+                            {item.term}
+                          </strong>{' '}
+                          {item.description}
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                )}
+
+                {section.closingParagraphs &&
+                  section.closingParagraphs.map((paragraph, cIdx) => (
+                    <p
+                      key={cIdx}
+                      className="pt-1 text-[0.98rem] sm:text-base leading-[1.8] text-[#3A3835]"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        {/* Conclusion / Final Thoughts */}
+        <section
+          aria-labelledby="article-conclusion-heading"
+          className="mx-auto max-w-3xl mt-4 rounded-2xl border border-[#849087]/20 bg-[#FAF6F1] p-6 sm:p-8 space-y-3.5"
+        >
+          <h2
+            id="article-conclusion-heading"
+            className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E1D1B]"
+          >
+            {article.conclusionHeading}
+          </h2>
+          {article.conclusionParagraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="text-base leading-[1.8] text-[#2F2D2A]"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        {/* Back to Category Link */}
+        <div className="mx-auto max-w-3xl mt-10 pt-6 border-t border-[#849087]/20 flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to={categoryPath}
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#435046] hover:text-[#B85C58] transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to {category?.name ?? 'Category'} Guides</span>
+          </Link>
+
+          <Link
+            to="/"
+            className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#5C5955] hover:text-[#1E1D1B] transition-colors"
+          >
+            Return to Home
+          </Link>
+        </div>
+      </div>
+
+      {/* Internal Links: Related Articles */}
+      {relatedArticles.length > 0 && (
+        <section
+          aria-labelledby="related-articles-heading"
+          className="bg-[#FAF6F1]/55 border-t border-[#849087]/15 py-14 sm:py-16"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="space-y-1.5">
+              <p className="font-sans text-xs font-semibold tracking-[0.16em] uppercase text-[#435046]">
+                Keep Reading
+              </p>
+              <h2
+                id="related-articles-heading"
+                className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E1D1B]"
+              >
+                Related Beauty Guides
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {relatedArticles.map((related) => (
+                <ArticleCard key={related.id} article={related} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}
