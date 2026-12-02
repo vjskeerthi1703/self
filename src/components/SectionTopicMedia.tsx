@@ -45,16 +45,16 @@ export function SectionTopicMedia({ section, stepNumber }: SectionTopicMediaProp
       role="img"
       aria-label={section.imageAlt}
       data-image-slot={section.imageTopicKey}
-      className={`relative flex h-[90px] w-[90px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border shadow-xs select-none ${
+      className={`relative flex h-[90px] w-[90px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border-2 shadow-xs select-none ${
         isRoseTint
-          ? 'bg-[#FDF2F1] border-[#F8A29E]/55'
-          : 'bg-[#EEF2EF] border-[#849087]/45'
+          ? 'bg-[#FADBD8] border-[#F8A29E]'
+          : 'bg-[#DCE4DE] border-[#849087]'
       }`}
     >
       <TopicMotif visualKey={section.visualKey} />
       <span
-        className={`mt-1.5 font-sans text-[10px] font-semibold tracking-[0.14em] tabular-nums ${
-          isRoseTint ? 'text-[#B85A56]' : 'text-[#4A594E]'
+        className={`mt-1.5 font-sans text-[10px] font-bold tracking-[0.14em] tabular-nums ${
+          isRoseTint ? 'text-[#B85551]' : 'text-[#4E5E52]'
         }`}
       >
         {String(stepNumber).padStart(2, '0')}

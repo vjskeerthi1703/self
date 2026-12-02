@@ -39,6 +39,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   ];
 
   const primarySectionHeading = category.hierarchy[category.hierarchy.length - 1];
+  const isSageBanner = categorySlug === 'hair';
 
   usePageSEO({
     title: category.seoTitle,
@@ -74,23 +75,40 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
 
   return (
     <div>
-      {/* Editorial Category Header with Balanced Sage & Dusty-Rose Tint */}
-      <section className="bg-gradient-to-r from-[#EEF2EF] via-[#FAF6F1] to-[#FDF2F1] border-b border-[#849087]/25">
+      {/* Prominent Brand-Coloured Editorial Category Header */}
+      <section
+        className={
+          isSageBanner
+            ? 'bg-[#DCE4DE] border-b-2 border-[#849087]'
+            : 'bg-[#FADBD8] border-b-2 border-[#F8A29E]'
+        }
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
           <Breadcrumbs items={breadcrumbs} />
 
           <div className="max-w-3xl space-y-4">
-            <p className="font-sans text-xs font-semibold tracking-[0.16em] uppercase text-[#B85A56]">
+            <p
+              className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
+                isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
+              }`}
+            >
               {category.hierarchy.join(' → ')}
             </p>
-            <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#3B473F] text-balance">
+            <h1
+              className={`font-editorial text-4xl sm:text-5xl font-semibold text-balance ${
+                isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
+              }`}
+            >
               {primarySectionHeading}
             </h1>
-            <div className="h-[2px] w-16 hairline-gold" aria-hidden="true" />
-            <p className="text-base sm:text-lg leading-relaxed text-[#3F3C38]">
+            <div className="flex items-center gap-2" aria-hidden="true">
+              <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
+              <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
+            </div>
+            <p className="text-base sm:text-lg leading-relaxed text-[#262422]">
               {category.editorialIntro}
             </p>
-            <p className="text-xs font-semibold text-[#4A594E] tabular-nums">
+            <p className="text-xs font-bold text-[#4E5E52] tabular-nums">
               {articles.length} {articles.length === 1 ? 'Article' : 'Articles'} in{' '}
               {primarySectionHeading}
             </p>
@@ -106,7 +124,9 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <h2
             id="category-articles-heading"
-            className="font-editorial text-2xl sm:text-3xl font-semibold text-[#4A594E]"
+            className={`font-editorial text-2xl sm:text-3xl font-semibold ${
+              isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
+            }`}
           >
             {category.name} Guides
           </h2>
@@ -123,19 +143,29 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
         </div>
       </section>
 
-      {/* Internal Links to Other Beauty Categories */}
+      {/* Complementary Brand Band: More Beauty Categories */}
       <section
         aria-labelledby="more-categories-heading"
-        className="bg-[#EEF2EF] border-t border-[#849087]/25 py-14 sm:py-16"
+        className={`py-14 sm:py-16 border-t-2 ${
+          isSageBanner
+            ? 'bg-[#FADBD8] border-[#F8A29E]'
+            : 'bg-[#DCE4DE] border-[#849087]'
+        }`}
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-1.5">
-            <p className="font-sans text-xs font-semibold tracking-[0.16em] uppercase text-[#B85A56]">
+            <p
+              className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
+                isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
+              }`}
+            >
               Continue Exploring
             </p>
             <h2
               id="more-categories-heading"
-              className="font-editorial text-2xl sm:text-3xl font-semibold text-[#3B473F]"
+              className={`font-editorial text-2xl sm:text-3xl font-semibold ${
+                isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
+              }`}
             >
               More Beauty Categories
             </h2>
@@ -146,26 +176,36 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
               <Link
                 key={item.slug}
                 to={getCategoryPath(item.slug)}
-                className="group flex items-center justify-between gap-6 rounded-2xl border border-[#849087]/25 bg-[#FFFDF9] p-6 shadow-xs transition-colors duration-150 hover:border-[#F8A29E]"
+                className={`group flex items-center justify-between gap-6 rounded-2xl border-2 bg-[#FFFDF9] p-6 shadow-xs transition-colors duration-150 ${
+                  idx === 0
+                    ? 'border-[#849087] hover:border-[#F8A29E]'
+                    : 'border-[#F8A29E] hover:border-[#849087]'
+                }`}
               >
                 <div className="space-y-1.5">
                   <p
-                    className={`text-xs font-semibold ${
-                      idx === 0 ? 'text-[#4A594E]' : 'text-[#B85A56]'
+                    className={`text-xs font-bold ${
+                      idx === 0 ? 'text-[#4E5E52]' : 'text-[#B85551]'
                     }`}
                   >
                     {item.hierarchy.join(' → ')}
                   </p>
-                  <h3 className="font-editorial text-2xl font-semibold text-[#262422] group-hover:text-[#4A594E] transition-colors">
+                  <h3
+                    className={`font-editorial text-2xl font-semibold transition-colors ${
+                      idx === 0
+                        ? 'text-[#B85551] group-hover:text-[#4E5E52]'
+                        : 'text-[#4E5E52] group-hover:text-[#B85551]'
+                    }`}
+                  >
                     {item.name}
                   </h3>
-                  <p className="text-sm text-[#57534E]">{item.shortIntro}</p>
+                  <p className="text-sm text-[#3F3C38]">{item.shortIntro}</p>
                 </div>
                 <span
                   className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${
                     idx === 0
-                      ? 'bg-[#68786C] text-white group-hover:bg-[#556459]'
-                      : 'bg-[#F8A29E] text-[#262422] group-hover:bg-[#F28E89]'
+                      ? 'bg-[#6E7D72] text-white group-hover:bg-[#F8A29E] group-hover:text-[#262422]'
+                      : 'bg-[#F8A29E] text-[#262422] group-hover:bg-[#6E7D72] group-hover:text-white'
                   }`}
                 >
                   <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />

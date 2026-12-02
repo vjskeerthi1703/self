@@ -20,20 +20,20 @@ function NotFoundView() {
   return (
     <section className="bg-[#FFFDF9] py-20">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center space-y-5">
-        <p className="font-sans text-xs font-semibold tracking-[0.18em] uppercase text-[#B85A56]">
+        <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#B85551]">
           404
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#3B473F]">
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#4E5E52]">
           Page Not Found
         </h1>
-        <p className="text-base text-[#57534E]">
+        <p className="text-base text-[#524E4A]">
           The article or category you are looking for is not available. Explore our Skin,
           Hair and Makeup guides from the homepage.
         </p>
         <div className="pt-2">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center rounded-lg bg-[#68786C] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#556459] transition-colors"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85] transition-colors"
           >
             Back to Home
           </Link>
