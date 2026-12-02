@@ -18,22 +18,22 @@ function NotFoundView() {
   });
 
   return (
-    <section className="bg-white py-20">
+    <section className="bg-[#FFFDF9] py-20">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center space-y-5">
-        <p className="font-sans text-xs font-semibold tracking-[0.18em] uppercase text-[#435046]">
+        <p className="font-sans text-xs font-semibold tracking-[0.18em] uppercase text-[#B85A56]">
           404
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#1E1D1B]">
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#3B473F]">
           Page Not Found
         </h1>
-        <p className="text-base text-[#5C5955]">
+        <p className="text-base text-[#57534E]">
           The article or category you are looking for is not available. Explore our Skin,
           Hair and Makeup guides from the homepage.
         </p>
         <div className="pt-2">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center rounded-lg bg-[#435046] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#2F3831] transition-colors"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-[#68786C] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#556459] transition-colors"
           >
             Back to Home
           </Link>
@@ -92,10 +92,10 @@ function RouteView() {
 export default function App() {
   return (
     <RouterProvider>
-      <div className="min-h-screen flex flex-col bg-white text-[#1E1D1B]">
+      <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#262422]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#435046] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#68786C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
