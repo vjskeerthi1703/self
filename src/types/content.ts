@@ -61,6 +61,8 @@ export interface Article {
   id: string;
   slug: string;
   category: CategorySlug;
+  /** Canonical subcategory slug (e.g. 'skincare', 'scalp-care', 'face') */
+  subcategory: string;
   subcategoryPath: string[];
   title: string;
   excerpt: string;
@@ -80,6 +82,25 @@ export interface Article {
   publishedAt: string;
   featured: boolean;
   latestOrder: number;
+}
+
+export interface SubcategoryDefinition {
+  id: string;
+  slug: string;
+  name: string;
+  category: CategorySlug;
+  description: string;
+  coverImage?: string;
+  coverImageAlt?: string;
+  coverObjectPosition?: string;
+  seoTitle?: string;
+  metaDescription?: string;
+  displayOrder: number;
+}
+
+export interface SubcategoryWithMeta extends SubcategoryDefinition {
+  articleCount: number;
+  latestArticle?: Article;
 }
 
 export interface CategoryDefinition {

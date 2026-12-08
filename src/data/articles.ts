@@ -15,7 +15,8 @@ export const ARTICLES: Article[] = [
     id: 'skin-morning-oily',
     slug: 'morning-skincare-routine-for-oily-skin',
     category: 'skin',
-    subcategoryPath: ['Skin', 'Skin Types & Care'],
+    subcategory: 'skincare',
+    subcategoryPath: ['Skin', 'Skincare'],
     title:
       'Morning Skincare Routine for Oily Skin: 5 Simple Steps for a Fresh, Healthy-Looking Glow',
     excerpt:
@@ -112,7 +113,8 @@ export const ARTICLES: Article[] = [
     id: 'skin-night-oily',
     slug: 'night-skincare-routine-for-oily-skin',
     category: 'skin',
-    subcategoryPath: ['Skin', 'Skin Types & Care'],
+    subcategory: 'skincare',
+    subcategoryPath: ['Skin', 'Skincare'],
     title: 'Night Skincare Routine for Oily Skin: 5 Simple Steps for Healthy-Looking Skin',
     excerpt:
       'Oily skin needs proper care at night to remove daily dirt, sweat and excess oil. Following a simple night skincare routine for oily skin helps keep your face clean, hydrated and comfortable.',
@@ -208,7 +210,8 @@ export const ARTICLES: Article[] = [
     id: 'skin-morning-dry',
     slug: 'morning-skincare-routine-for-dry-skin',
     category: 'skin',
-    subcategoryPath: ['Skin', 'Skin Types & Care'],
+    subcategory: 'skincare',
+    subcategoryPath: ['Skin', 'Skincare'],
     title: 'Morning Skincare Routine for Dry Skin: 5 Simple Steps for Soft, Hydrated Skin',
     excerpt:
       'Dry skin often feels rough, tight or uncomfortable, especially after washing your face. Following a simple morning skincare routine for dry skin can help maintain hydration and keep your skin feeling soft.',
@@ -304,7 +307,8 @@ export const ARTICLES: Article[] = [
     id: 'skin-night-dry',
     slug: 'night-skincare-routine-for-dry-skin',
     category: 'skin',
-    subcategoryPath: ['Skin', 'Skin Types & Care'],
+    subcategory: 'skincare',
+    subcategoryPath: ['Skin', 'Skincare'],
     title: 'Night Skincare Routine for Dry Skin: 5 Simple Steps for Soft, Hydrated Skin',
     excerpt:
       "Dry skin needs extra care at night to maintain moisture and keep the skin feeling soft and comfortable. A simple night skincare routine helps remove daily impurities, replenish lost moisture and support the skin's natural barrier.",
@@ -402,6 +406,7 @@ export const ARTICLES: Article[] = [
     id: 'hair-identify-scalp',
     slug: 'how-to-identify-your-scalp-type',
     category: 'hair',
+    subcategory: 'scalp-care',
     subcategoryPath: ['Hair', 'Hair Care', 'Scalp Care'],
     title: 'How to Identify Your Scalp Type: Oily, Dry, Normal and Sensitive Scalp',
     excerpt:
@@ -488,6 +493,7 @@ export const ARTICLES: Article[] = [
     id: 'hair-scalp-routine',
     slug: 'scalp-care-routine-for-oily-dry-normal-and-sensitive-scalp',
     category: 'hair',
+    subcategory: 'scalp-care',
     subcategoryPath: ['Hair', 'Hair Care', 'Scalp Care'],
     title: 'Scalp Care Routine for Oily, Dry, Normal and Sensitive Scalp',
     excerpt:
@@ -567,6 +573,7 @@ export const ARTICLES: Article[] = [
     id: 'makeup-skin-tones',
     slug: 'understanding-skin-tones-and-undertones',
     category: 'makeup',
+    subcategory: 'face',
     subcategoryPath: ['Makeup', 'Face'],
     title: 'Understanding Skin Tones and Undertones: A Complete Guide for Choosing Makeup',
     excerpt:
@@ -684,6 +691,7 @@ export const ARTICLES: Article[] = [
     id: 'makeup-beginner-routine',
     slug: 'step-by-step-face-makeup-routine-for-beginners',
     category: 'makeup',
+    subcategory: 'face',
     subcategoryPath: ['Makeup', 'Face'],
     title: 'Step-by-Step Face Makeup Routine for Beginners: 10 Easy Steps',
     excerpt:

@@ -1,11 +1,13 @@
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { useContentCatalogVersion } from './hooks/useContentCatalog';
 import { Link, RouterProvider, useRouter } from './lib/router';
 import { usePageSEO } from './lib/seo';
 import { ArticlePage } from './pages/ArticlePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
 import { ReservedPage } from './pages/ReservedPage';
+import { SubcategoryPage } from './pages/SubcategoryPage';
 import { contentRepository } from './services/contentRepository';
 import type { CategorySlug } from './types/content';
 
@@ -18,7 +20,7 @@ function NotFoundView() {
   });
 
   return (
-    <section className="bg-[#FFFDF9] py-20">
+    <section className="bg-[#FAF6F1] py-20">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center space-y-5">
         <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#B85551]">
           404
@@ -44,6 +46,7 @@ function NotFoundView() {
 }
 
 function RouteView() {
+  useContentCatalogVersion();
   const { pathname } = useRouter();
   const segments = pathname.split('/').filter(Boolean);
 
@@ -51,27 +54,40 @@ function RouteView() {
     return <HomePage />;
   }
 
-  // Category routes & subcategory aliases
+  // Main category, dynamic subcategory, and article routes
   if (segments[0] === 'skin' || segments[0] === 'hair' || segments[0] === 'makeup') {
     const categorySlug = segments[0] as CategorySlug;
 
+    // Main category page: /:category
     if (segments.length === 1) {
       return <CategoryPage categorySlug={categorySlug} />;
     }
 
-    // Subcategory alias routes resolve cleanly to their category page
-    if (
-      (categorySlug === 'skin' && segments[1] === 'skin-types-and-care' && segments.length === 2) ||
-      (categorySlug === 'hair' &&
-        (segments[1] === 'hair-care' || segments[1] === 'scalp-care')) ||
-      (categorySlug === 'makeup' && segments[1] === 'face' && segments.length === 2)
-    ) {
-      return <CategoryPage categorySlug={categorySlug} />;
+    if (segments.length === 2) {
+      // 1. Existing individual article route: /:category/:articleSlug
+      const article = contentRepository.getArticleBySlug(categorySlug, segments[1]);
+      if (article) {
+        return <ArticlePage article={article} />;
+      }
+
+      // 2. Dynamic subcategory route: /:category/:subcategorySlug
+      const subcategory = contentRepository.getSubcategoryBySlug(
+        categorySlug,
+        segments[1]
+      );
+      if (subcategory) {
+        return (
+          <SubcategoryPage
+            categorySlug={categorySlug}
+            subcategorySlug={subcategory.slug}
+          />
+        );
+      }
     }
 
-    // Individual article routes: /:category/:slug
-    if (segments.length === 2) {
-      const article = contentRepository.getArticleBySlug(categorySlug, segments[1]);
+    // Optional nested route support: /:category/:subcategorySlug/:articleSlug
+    if (segments.length === 3) {
+      const article = contentRepository.getArticleBySlug(categorySlug, segments[2]);
       if (article) {
         return <ArticlePage article={article} />;
       }
@@ -92,10 +108,10 @@ function RouteView() {
 export default function App() {
   return (
     <RouterProvider>
-      <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#262422]">
+      <div className="min-h-screen flex flex-col bg-[#FAF6F1] text-[#262422]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#68786C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#6E7D72] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

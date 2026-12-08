@@ -2,11 +2,13 @@ import { ArrowRight } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
 import { EditorialImage } from '../components/EditorialImage';
 import { BRAND_ASSETS } from '../data/categories';
+import { useContentCatalogVersion } from '../hooks/useContentCatalog';
 import { Link } from '../lib/router';
 import { buildAbsoluteUrl, usePageSEO } from '../lib/seo';
 import { contentRepository, getCategoryPath } from '../services/contentRepository';
 
 export function HomePage() {
+  useContentCatalogVersion();
   const categories = contentRepository.getCategories();
   const featuredArticles = contentRepository.getFeaturedArticles();
   const latestArticles = contentRepository.getLatestArticles(4);
@@ -210,7 +212,7 @@ export function HomePage() {
       <section
         id="explore-categories"
         aria-labelledby="categories-heading"
-        className="bg-[#FFFDF9] py-16 sm:py-20 border-b-2 border-[#849087]/50"
+        className="bg-[#FAF6F1] py-16 sm:py-20 border-b-2 border-[#849087]/50"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -237,10 +239,17 @@ export function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {categories.map((category, index) => {
+              const categorySubcategories = contentRepository.getSubcategoriesByCategory(
+                category.slug
+              );
               const articleCount = contentRepository.getArticlesByCategory(category.slug).length;
               const categoryUrl = getCategoryPath(category.slug);
               // Alternate Dusty Rose (Skin), Sage Green (Hair), Dusty Rose (Makeup)
               const isRoseHeading = index % 2 === 0;
+              const subcategorySummary =
+                categorySubcategories.length === 1
+                  ? categorySubcategories[0].name
+                  : `${categorySubcategories.length} Subcategories`;
 
               return (
                 <article
@@ -278,7 +287,7 @@ export function HomePage() {
                           isRoseHeading ? 'text-[#4E5E52]' : 'text-[#B85551]'
                         }`}
                       >
-                        {category.hierarchy.join(' · ')}
+                        {subcategorySummary}
                       </span>
                       <span className="font-semibold text-[#524E4A] tabular-nums">
                         {articleCount} {articleCount === 1 ? 'Guide' : 'Guides'}
@@ -369,10 +378,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. Latest Articles — Prominent Dusty Rose Editorial Band */}
+      {/* 5. Latest Articles — Warm Cream Editorial Band */}
       <section
         aria-labelledby="latest-heading"
-        className="bg-[#FADBD8] py-16 sm:py-20"
+        className="bg-[#FAF6F1] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

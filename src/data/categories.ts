@@ -3,23 +3,24 @@ import type { CategoryDefinition, ReservedPageDefinition } from '../types/conten
 export const BRAND_ASSETS = {
   logo: '/assets/aistudio/logo_8a2a99e0.png',
   hero: '/assets/aistudio/Sage_and_Coral_Beauty_Care_Design_aa833dc6.png',
+  skinHero: '/assets/aistudio/Gorgeous_Skin_Care_Hero_Section_d02366e4.png',
 } as const;
 
 export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: 'skin',
     name: 'Skin',
-    hierarchy: ['Skin', 'Skin Types & Care'],
+    hierarchy: ['Skin'],
     shortIntro:
       'Discover skincare routines, understand your skin type and learn simple ways to care for your skin.',
     editorialIntro:
-      'Explore simple morning and night skincare routines tailored for oily and dry skin, designed to keep your skin clean, hydrated and comfortable every day.',
+      'Your skin is a beautiful part of who you are. It protects your body, reflects your individuality, and adds to your natural beauty.',
     coverImage: '/assets/aistudio/morning_skincare_routine_for_dry_skin.card_12b5b6af.png',
     coverImageAlt: 'Woman enjoying a calm morning skincare routine by a sunlit window',
     coverObjectPosition: 'object-top',
-    seoTitle: 'Skin Types & Care — Skincare Routines | GORGEOUS',
+    seoTitle: 'Your Skin, Your Beautiful Story — Skin Care Guides | GORGEOUS',
     metaDescription:
-      'Discover skincare routines, understand your skin type and learn simple morning and night ways to care for oily and dry skin with GORGEOUS.',
+      'Discover skincare routines, acne care, anti-aging habits, sun protection and bright glowing skin guides with GORGEOUS.',
   },
   {
     slug: 'hair',

@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EditorialImage } from '../components/EditorialImage';
 import { SectionTopicMedia } from '../components/SectionTopicMedia';
 import { BRAND_ASSETS } from '../data/categories';
+import { useContentCatalogVersion } from '../hooks/useContentCatalog';
 import { Link } from '../lib/router';
 import {
   buildAbsoluteUrl,
@@ -15,6 +16,7 @@ import {
   contentRepository,
   getArticlePath,
   getCategoryPath,
+  getSubcategoryPath,
 } from '../services/contentRepository';
 import type { Article } from '../types/content';
 
@@ -23,18 +25,29 @@ interface ArticlePageProps {
 }
 
 export function ArticlePage({ article }: ArticlePageProps) {
+  useContentCatalogVersion();
+
   const category = contentRepository.getCategoryBySlug(article.category);
+  const subcategory = contentRepository.getSubcategoryBySlug(
+    article.category,
+    article.subcategory
+  );
   const relatedArticles = contentRepository.getRelatedArticles(article, 3);
   const articlePath = getArticlePath(article);
   const categoryPath = getCategoryPath(article.category);
+  const subcategoryPath = subcategory
+    ? getSubcategoryPath(article.category, subcategory.slug)
+    : categoryPath;
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: 'Home', href: '/' },
-    { label: article.subcategoryPath[0], href: categoryPath },
-    ...article.subcategoryPath.slice(1).map((segment) => ({
-      label: segment,
-      href: categoryPath,
-    })),
+    { label: category?.name ?? article.subcategoryPath[0], href: categoryPath },
+    ...(subcategory
+      ? [{ label: subcategory.name, href: subcategoryPath }]
+      : article.subcategoryPath.slice(1).map((segment) => ({
+          label: segment,
+          href: categoryPath,
+        }))),
     { label: article.title },
   ];
 
@@ -88,7 +101,7 @@ export function ArticlePage({ article }: ArticlePageProps) {
   const isRoseHeader = article.category === 'hair';
 
   return (
-    <article className="bg-[#FFFDF9]">
+    <article className="bg-[#FAF6F1]">
       {/* Prominent Brand-Coloured Article Header */}
       <header
         className={
@@ -278,18 +291,20 @@ export function ArticlePage({ article }: ArticlePageProps) {
         {/* Primary Sage Green + Secondary Dusty Rose Navigation Buttons */}
         <div className="mx-auto max-w-3xl mt-10 pt-6 border-t-2 border-[#F8A29E]/50 flex flex-wrap items-center justify-between gap-4">
           <Link
-            to={categoryPath}
+            to={subcategoryPath}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to {category?.name ?? 'Category'} Guides</span>
+            <span>
+              Back to {subcategory?.name ?? category?.name ?? 'Category'}
+            </span>
           </Link>
 
           <Link
-            to="/"
+            to={categoryPath}
             className="inline-flex min-h-[44px] items-center rounded-lg bg-[#F8A29E] border border-[#E68A85] px-5 py-2.5 text-sm font-semibold text-[#262422] hover:bg-[#6E7D72] hover:text-white hover:border-[#6E7D72] transition-colors"
           >
-            Return to Home
+            All {category?.name ?? 'Beauty'} Subcategories
           </Link>
         </div>
       </div>

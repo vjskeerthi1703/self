@@ -23,7 +23,7 @@ export function ReservedPage({ page }: ReservedPageProps) {
   });
 
   return (
-    <section className="bg-[#FFFDF9] py-14 sm:py-20">
+    <section className="bg-[#FAF6F1] py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs items={breadcrumbs} />
 
