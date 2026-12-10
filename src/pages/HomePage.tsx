@@ -50,20 +50,10 @@ export function HomePage() {
   });
 
   return (
-    <div>
-      {/* 1. Seamless Natural Editorial Hero Section */}
-      <section className="relative overflow-hidden bg-[#FAF3EC]">
-        {/* Balanced subtle Sage & Dusty Rose sunlit atmosphere blending behind hero copy */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 8% 22%, rgba(132, 144, 135, 0.24) 0%, transparent 48%), radial-gradient(circle at 36% 78%, rgba(248, 162, 158, 0.28) 0%, transparent 52%), linear-gradient(105deg, #F6ECE6 0%, #FAF3EC 52%, #F6ECE2 100%)',
-          }}
-        />
-
-        {/* Desktop & Tablet: Seamlessly blended natural portrait on right */}
+    <div className="bg-[#FFFFFF]">
+      {/* 1. Pure White Editorial Hero Section */}
+      <section className="relative overflow-hidden bg-[#FFFFFF] border-b border-[#292824]/10">
+        {/* Desktop & Tablet: Natural portrait blended cleanly into Pure White */}
         <div
           aria-hidden="true"
           className="pointer-events-none select-none hidden md:block absolute inset-y-0 right-0 w-[56%] lg:w-[53%] max-w-[780px] overflow-hidden"
@@ -86,8 +76,15 @@ export function HomePage() {
           />
         </div>
 
-        {/* Mobile: Edge-to-edge natural portrait blending seamlessly into hero copy */}
-        <div className="relative md:hidden w-full aspect-[5/4] overflow-hidden">
+        {/* Mobile: Edge-to-edge natural portrait softly masked into Pure White */}
+        <div
+          className="relative md:hidden w-full aspect-[5/4] overflow-hidden"
+          style={{
+            maskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, black 74%, transparent 100%)',
+          }}
+        >
           <EditorialImage
             src={BRAND_ASSETS.hero}
             alt="Smiling woman with loose wavy hair in a softly lit natural garden setting for GORGEOUS"
@@ -97,10 +94,6 @@ export function HomePage() {
             width={1754}
             height={896}
             className="h-full w-full object-cover object-right-top scale-[1.26] origin-top-right"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FAF3EC] via-[#FAF3EC]/55 to-transparent"
           />
         </div>
 
@@ -116,31 +109,35 @@ export function HomePage() {
               referrerPolicy="no-referrer"
             />
 
-            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#4E5E52] text-balance">
+            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#708050] text-balance">
               Discover Your{' '}
-              <span className="italic font-semibold text-[#B85551] underline decoration-[#F8A29E] decoration-[3px] underline-offset-4">
+              <span className="italic font-semibold text-[#F08070]">
                 Beauty,
               </span>{' '}
               Your Way.
             </h1>
 
-            <div className="inline-block rounded-lg bg-[#F8A29E]/38 px-4 py-1.5 border border-[#F8A29E]">
-              <p className="font-editorial text-xl sm:text-2xl font-semibold tracking-wide text-[#4E5E52]">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-8 bg-[#F08070] shrink-0"
+              />
+              <p className="font-editorial text-xl sm:text-2xl font-semibold tracking-wide text-[#708050]">
                 Feel Confident,{' '}
-                <span className="italic text-[#A84A46]">Feel Beautiful.</span>
+                <span className="italic text-[#F08070]">Feel Beautiful.</span>
               </p>
             </div>
 
-            <p className="max-w-md text-base sm:text-[1.05rem] leading-relaxed text-[#262422]">
+            <p className="max-w-md text-base sm:text-[1.05rem] leading-relaxed text-[#292824]">
               Explore simple skincare, hair care and makeup guidance to help you feel
               confident every day.
             </p>
 
-            {/* Primary Sage Green button (hover Dusty Rose) + Secondary Dusty Rose button (hover Sage Green) */}
+            {/* Consistent Sitewide Buttons: Primary Olive Sage Green + Secondary White/Olive Sage Border */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href="#explore-categories"
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-6 py-3 text-sm font-semibold text-white shadow-sm whitespace-nowrap transition-colors duration-150 hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85]"
+                className="btn-primary inline-flex min-h-[46px] items-center gap-2.5 rounded-lg px-6 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>Explore Beauty</span>
                 <ArrowRight className="h-4 w-4" />
@@ -148,7 +145,7 @@ export function HomePage() {
 
               <Link
                 to="/skin"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#F8A29E] border border-[#E68A85] px-5 py-3 text-sm font-semibold text-[#262422] shadow-sm whitespace-nowrap transition-colors duration-150 hover:bg-[#6E7D72] hover:text-white hover:border-[#6E7D72]"
+                className="btn-secondary inline-flex min-h-[46px] items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>Browse Skincare Guides</span>
               </Link>
@@ -156,51 +153,50 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Prominent Sage Green Bottom Quotation Band with Dusty Rose Highlight */}
-        <div className="relative z-10 bg-[#6A796E] text-white">
-          <div className="h-1 w-full bg-[#F8A29E]" aria-hidden="true" />
+        {/* Clean Pure White Bottom Quotation Strip with Subtle Divider */}
+        <div className="relative z-10 bg-[#FFFFFF] border-t border-[#708050]/20">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center justify-center gap-3 sm:gap-5 text-center">
               <span
                 aria-hidden="true"
-                className="hidden sm:inline-block h-[1.5px] w-12 bg-[#F8A29E]/80"
+                className="hidden sm:inline-block h-[1.5px] w-12 bg-[#F08070]"
               />
-              <p className="text-sm sm:text-base tracking-wide text-white text-balance">
+              <p className="text-sm sm:text-base tracking-wide text-[#292824] text-balance">
                 Beauty Begins the Moment{' '}
-                <span className="font-editorial italic text-lg sm:text-xl font-semibold text-[#FFD5D2]">
+                <span className="font-editorial italic text-lg sm:text-xl font-semibold text-[#F08070]">
                   you decide to be yourself.
                 </span>
               </p>
               <span
                 aria-hidden="true"
-                className="hidden sm:inline-block h-[1.5px] w-12 bg-[#F8A29E]/80"
+                className="hidden sm:inline-block h-[1.5px] w-12 bg-[#F08070]"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Introduction to GORGEOUS — Distinct Dusty Rose Editorial Band */}
+      {/* 2. Introduction to GORGEOUS */}
       <section
         aria-labelledby="about-gorgeous-heading"
-        className="bg-[#FADBD8] py-16 sm:py-20 border-b-2 border-[#F8A29E]"
+        className="bg-[#FFFFFF] py-16 sm:py-20 border-b border-[#292824]/10"
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#4E5E52]">
+          <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#F08070]">
             Welcome to GORGEOUS
           </p>
           <h2
             id="about-gorgeous-heading"
-            className="font-editorial text-3xl sm:text-4xl font-semibold text-[#B85551] text-balance"
+            className="font-editorial text-3xl sm:text-4xl font-semibold text-[#708050] text-balance"
           >
             Thoughtful, Simple Guidance for{' '}
-            <span className="text-[#4E5E52]">Everyday Care</span>
+            <span className="italic text-[#F08070]">Everyday Care</span>
           </h2>
           <div className="flex items-center justify-center gap-2" aria-hidden="true">
-            <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
-            <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
+            <span className="h-[2px] w-10 bg-[#708050]" />
+            <span className="h-[2px] w-10 bg-[#F08070]" />
           </div>
-          <p className="text-base sm:text-lg leading-relaxed text-[#262422]">
+          <p className="text-base sm:text-lg leading-relaxed text-[#292824]">
             Beauty care does not need to feel overwhelming. GORGEOUS brings together clear,
             easy-to-follow guides across skin care, scalp care and beginner face makeup so you
             can understand what suits you and build consistent daily routines with ease.
@@ -208,44 +204,43 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Explore Beauty Categories — Clean Ivory Backdrop Highlighting Alternating Rose & Sage Category Cards */}
+      {/* 3. Explore Beauty Categories */}
       <section
         id="explore-categories"
         aria-labelledby="categories-heading"
-        className="bg-[#FAF6F1] py-16 sm:py-20 border-b-2 border-[#849087]/50"
+        className="bg-[#FFFFFF] py-16 sm:py-20 border-b border-[#292824]/10"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#B85551]">
+              <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#F08070]">
                 Editorial Pillars
               </p>
               <h2
                 id="categories-heading"
-                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#4E5E52]"
+                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#708050]"
               >
-                Explore Beauty Categories
+                Explore Beauty{' '}
+                <span className="italic text-[#F08070]">Categories</span>
               </h2>
               <div className="flex items-center gap-2 pt-1" aria-hidden="true">
-                <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
-                <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
+                <span className="h-[2px] w-10 bg-[#708050]" />
+                <span className="h-[2px] w-10 bg-[#F08070]" />
               </div>
             </div>
-            <p className="max-w-md text-sm text-[#524E4A]">
+            <p className="max-w-md text-sm text-[#292824]/80">
               Choose a category to explore routines and foundational guides tailored to your
               skin, scalp and complexion.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {categories.map((category, index) => {
+            {categories.map((category) => {
               const categorySubcategories = contentRepository.getSubcategoriesByCategory(
                 category.slug
               );
               const articleCount = contentRepository.getArticlesByCategory(category.slug).length;
               const categoryUrl = getCategoryPath(category.slug);
-              // Alternate Dusty Rose (Skin), Sage Green (Hair), Dusty Rose (Makeup)
-              const isRoseHeading = index % 2 === 0;
               const subcategorySummary =
                 categorySubcategories.length === 1
                   ? categorySubcategories[0].name
@@ -254,22 +249,16 @@ export function HomePage() {
               return (
                 <article
                   key={category.slug}
-                  className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-[#FFFDF9] shadow-[0_8px_24px_-14px_rgba(78,94,82,0.2)] transition-colors duration-200 ${
-                    isRoseHeading
-                      ? 'border-[#F8A29E] hover:border-[#849087]'
-                      : 'border-[#849087] hover:border-[#F8A29E]'
-                  }`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#292824]/12 bg-[#FFFFFF] shadow-[0_6px_24px_-12px_rgba(41,40,36,0.12)] transition-all duration-200 hover:border-[#F08070] hover:shadow-[0_12px_28px_-14px_rgba(41,40,36,0.18)]"
                 >
                   <div
-                    className={`h-2 w-full ${
-                      isRoseHeading ? 'bg-[#F8A29E]' : 'bg-[#849087]'
-                    }`}
+                    className="h-1 w-full bg-[#708050] transition-colors duration-200 group-hover:bg-[#F08070]"
                     aria-hidden="true"
                   />
 
                   <Link
                     to={categoryUrl}
-                    className="block aspect-[4/5] w-full overflow-hidden bg-[#FAF6F1]"
+                    className="block aspect-[4/5] w-full overflow-hidden bg-[#FFFFFF]"
                     aria-label={`Explore ${category.name} articles`}
                   >
                     <EditorialImage
@@ -282,43 +271,31 @@ export function HomePage() {
 
                   <div className="flex flex-1 flex-col p-6 space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span
-                        className={`font-bold ${
-                          isRoseHeading ? 'text-[#4E5E52]' : 'text-[#B85551]'
-                        }`}
-                      >
+                      <span className="font-bold uppercase tracking-[0.08em] text-[#708050]">
                         {subcategorySummary}
                       </span>
-                      <span className="font-semibold text-[#524E4A] tabular-nums">
+                      <span className="font-semibold text-[#292824]/70 tabular-nums">
                         {articleCount} {articleCount === 1 ? 'Guide' : 'Guides'}
                       </span>
                     </div>
 
-                    <h3
-                      className={`font-editorial text-3xl font-semibold ${
-                        isRoseHeading ? 'text-[#B85551]' : 'text-[#4E5E52]'
-                      }`}
-                    >
+                    <h3 className="font-editorial text-3xl font-semibold text-[#292824]">
                       <Link
                         to={categoryUrl}
-                        className="hover:opacity-80 transition-opacity"
+                        className="transition-colors hover:text-[#F08070] group-hover:text-[#F08070]"
                       >
                         {category.name}
                       </Link>
                     </h3>
 
-                    <p className="flex-1 text-sm leading-relaxed text-[#3F3C38]">
+                    <p className="flex-1 text-sm leading-relaxed text-[#292824]/85">
                       {category.shortIntro}
                     </p>
 
-                    <div className="pt-4 border-t border-[#849087]/25">
+                    <div className="pt-4 border-t border-[#292824]/10">
                       <Link
                         to={categoryUrl}
-                        className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
-                          isRoseHeading
-                            ? 'bg-[#6E7D72] text-white border border-[#6E7D72] hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85]'
-                            : 'bg-[#F8A29E] text-[#262422] border border-[#E68A85] hover:bg-[#6E7D72] hover:text-white hover:border-[#6E7D72]'
-                        }`}
+                        className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
                       >
                         <span>Explore {category.name}</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
@@ -332,93 +309,85 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured Articles — Prominent Sage Green Editorial Band */}
+      {/* 4. Featured Articles */}
       <section
         aria-labelledby="featured-heading"
-        className="bg-[#DCE4DE] py-16 sm:py-20 border-b-2 border-[#849087]/65"
+        className="bg-[#FFFFFF] py-16 sm:py-20 border-b border-[#292824]/10"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#4E5E52]">
+              <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#F08070]">
                 Editor&apos;s Selection
               </p>
               <h2
                 id="featured-heading"
-                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#B85551]"
+                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#708050]"
               >
-                Featured Articles
+                Featured <span className="italic text-[#F08070]">Articles</span>
               </h2>
             </div>
             <div className="flex items-center gap-2 sm:mb-2" aria-hidden="true">
-              <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
-              <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
+              <span className="h-[2px] w-10 bg-[#708050]" />
+              <span className="h-[2px] w-10 bg-[#F08070]" />
             </div>
           </div>
 
           {leadFeature && (
-            <ArticleCard
-              article={leadFeature}
-              variant="featured-lead"
-              accentTone="sage"
-            />
+            <ArticleCard article={leadFeature} variant="featured-lead" />
           )}
 
           {secondaryFeatures.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-              {secondaryFeatures.map((article, index) => (
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                  accentTone={index % 2 === 0 ? 'rose' : 'sage'}
-                />
+              {secondaryFeatures.map((article) => (
+                <ArticleCard key={article.id} article={article} />
               ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* 5. Latest Articles — Warm Cream Editorial Band */}
+      {/* 5. Latest Articles */}
       <section
         aria-labelledby="latest-heading"
-        className="bg-[#FAF6F1] py-16 sm:py-20"
+        className="bg-[#FFFFFF] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#B85551]">
+              <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#F08070]">
                 Daily Routines &amp; Guides
               </p>
               <h2
                 id="latest-heading"
-                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#4E5E52]"
+                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#708050]"
               >
-                Latest Articles
+                Latest <span className="italic text-[#F08070]">Articles</span>
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
               <Link
                 to="/skin"
-                className="text-[#4E5E52] hover:text-[#B85551] underline decoration-[#849087]/50 underline-offset-4 transition-colors"
+                className="text-[#708050] hover:text-[#F08070] underline decoration-[#708050]/40 hover:decoration-[#F08070] underline-offset-4 transition-colors"
               >
                 All Skin
               </Link>
-              <span aria-hidden="true" className="text-[#849087]">
+              <span aria-hidden="true" className="text-[#F08070]">
                 ·
               </span>
               <Link
                 to="/hair"
-                className="text-[#4E5E52] hover:text-[#B85551] underline decoration-[#849087]/50 underline-offset-4 transition-colors"
+                className="text-[#708050] hover:text-[#F08070] underline decoration-[#708050]/40 hover:decoration-[#F08070] underline-offset-4 transition-colors"
               >
                 All Hair
               </Link>
-              <span aria-hidden="true" className="text-[#849087]">
+              <span aria-hidden="true" className="text-[#F08070]">
                 ·
               </span>
               <Link
                 to="/makeup"
-                className="text-[#4E5E52] hover:text-[#B85551] underline decoration-[#849087]/50 underline-offset-4 transition-colors"
+                className="text-[#708050] hover:text-[#F08070] underline decoration-[#708050]/40 hover:decoration-[#F08070] underline-offset-4 transition-colors"
               >
                 All Makeup
               </Link>
@@ -426,12 +395,8 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            {latestArticles.map((article, index) => (
-              <ArticleCard
-                key={article.id}
-                article={article}
-                accentTone={index % 2 === 0 ? 'sage' : 'rose'}
-              />
+            {latestArticles.map((article) => (
+              <ArticleCard key={article.id} article={article} />
             ))}
           </div>
         </div>

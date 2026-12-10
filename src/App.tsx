@@ -20,22 +20,22 @@ function NotFoundView() {
   });
 
   return (
-    <section className="bg-[#FAF6F1] py-20">
+    <section className="bg-[#FFFFFF] py-20">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center space-y-5">
-        <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#B85551]">
+        <p className="font-sans text-xs font-bold tracking-[0.18em] uppercase text-[#F08070]">
           404
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#4E5E52]">
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#708050]">
           Page Not Found
         </h1>
-        <p className="text-base text-[#524E4A]">
+        <p className="text-base text-[#292824]/80">
           The article or category you are looking for is not available. Explore our Skin,
           Hair and Makeup guides from the homepage.
         </p>
         <div className="pt-2">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85] transition-colors"
+            className="btn-primary inline-flex min-h-[44px] items-center rounded-lg px-6 py-2.5 text-sm font-semibold"
           >
             Back to Home
           </Link>
@@ -108,10 +108,10 @@ function RouteView() {
 export default function App() {
   return (
     <RouterProvider>
-      <div className="min-h-screen flex flex-col bg-[#FAF6F1] text-[#262422]">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#292824]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#6E7D72] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#708050] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FFFFFF]"
         >
           Skip to main content
         </a>

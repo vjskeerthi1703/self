@@ -43,7 +43,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     { label: category.name },
   ];
 
-  const isSageBanner = categorySlug === 'hair';
   const isSkinHero = categorySlug === 'skin';
   const primaryPopulatedSubcategory = subcategories.find(
     (sub) => sub.articleCount > 0
@@ -86,16 +85,16 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   });
 
   return (
-    <div>
-      {/* Prominent Brand-Coloured Editorial Category Hero */}
+    <div className="bg-[#FFFFFF]">
+      {/* Category Hero Section */}
       {isSkinHero ? (
-        <section aria-label="Skin Care Hero" className="bg-[#EFE6DB]">
+        <section aria-label="Skin Care Hero" className="bg-[#FFFFFF]">
           <h1 className="sr-only">
             Your Skin, Your Beautiful Story — GORGEOUS Skin Care Guides
           </h1>
 
           {/* Uploaded Skin Hero Artwork preserved as-is, trimmed cleanly below the static mockup header */}
-          <div className="mx-auto max-w-[1600px] overflow-hidden">
+          <div className="mx-auto max-w-[1600px] overflow-hidden bg-[#FFFFFF]">
             <div className="w-full overflow-hidden">
               <div className="-mt-[8.05%]">
                 <EditorialImage
@@ -113,17 +112,17 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
           </div>
 
           {/* Functional Interactive Action Bar directly anchored to the Skin Hero */}
-          <div className="bg-[#FAF6F1] border-t-2 border-b-2 border-[#849087]/40">
+          <div className="bg-[#FFFFFF] border-t border-b border-[#292824]/10">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <Breadcrumbs items={breadcrumbs} />
                 <span
                   aria-hidden="true"
-                  className="hidden sm:inline-block text-[#C9A474]"
+                  className="hidden sm:inline-block text-[#F08070]"
                 >
                   ·
                 </span>
-                <p className="text-xs sm:text-sm font-semibold text-[#4E5E52] tabular-nums">
+                <p className="text-xs sm:text-sm font-semibold text-[#708050] tabular-nums">
                   {subcategories.length}{' '}
                   {subcategories.length === 1 ? 'Subcategory' : 'Subcategories'} ·{' '}
                   {articles.length}{' '}
@@ -134,7 +133,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="#skin-subcategories"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85]"
+                  className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
                 >
                   <span>Explore Subcategories</span>
                   <ArrowDown className="h-4 w-4" />
@@ -146,7 +145,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                       category.slug,
                       primaryPopulatedSubcategory.slug
                     )}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#F8A29E] border border-[#E68A85] px-4 py-2 text-sm font-semibold text-[#262422] whitespace-nowrap transition-colors hover:bg-[#6E7D72] hover:text-white hover:border-[#6E7D72]"
+                    className="btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
                   >
                     <span>Browse {primaryPopulatedSubcategory.name}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -157,44 +156,30 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
           </div>
         </section>
       ) : (
-        <section
-          className={
-            isSageBanner
-              ? 'bg-[#DCE4DE] border-b-2 border-[#849087]'
-              : 'bg-[#FADBD8] border-b-2 border-[#F8A29E]'
-          }
-        >
+        <section className="bg-[#FFFFFF] border-b border-[#292824]/10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
             <Breadcrumbs items={breadcrumbs} />
 
             <div className="max-w-3xl space-y-4">
-              <p
-                className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
-                  isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
-                }`}
-              >
+              <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#F08070]">
                 GORGEOUS · {category.name}
               </p>
-              <h1
-                className={`font-editorial text-4xl sm:text-5xl font-semibold text-balance ${
-                  isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
-                }`}
-              >
+              <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#708050] text-balance">
                 {category.name}
               </h1>
               <div className="flex items-center gap-2" aria-hidden="true">
-                <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
-                <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
+                <span className="h-[2px] w-10 bg-[#708050]" />
+                <span className="h-[2px] w-10 bg-[#F08070]" />
               </div>
-              <p className="text-base sm:text-lg leading-relaxed text-[#262422]">
+              <p className="text-base sm:text-lg leading-relaxed text-[#292824]">
                 {category.editorialIntro}
               </p>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4E5E52] tabular-nums">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#708050] tabular-nums">
                 <span>
                   {subcategories.length}{' '}
                   {subcategories.length === 1 ? 'Subcategory' : 'Subcategories'}
                 </span>
-                <span aria-hidden="true" className="text-[#849087]">
+                <span aria-hidden="true" className="text-[#F08070]">
                   ·
                 </span>
                 <span>
@@ -211,28 +196,23 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       <section
         id={`${category.slug}-subcategories`}
         aria-labelledby="category-subcategories-heading"
-        className="bg-[#FAF6F1] py-14 sm:py-16 border-b-2 border-[#849087]/35 scroll-mt-20"
+        className="bg-[#FFFFFF] py-14 sm:py-16 border-b border-[#292824]/10 scroll-mt-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p
-                className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
-                  isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
-                }`}
-              >
+              <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#F08070]">
                 Browse Topics
               </p>
               <h2
                 id="category-subcategories-heading"
-                className={`font-editorial text-3xl sm:text-4xl font-semibold ${
-                  isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
-                }`}
+                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#708050]"
               >
-                {category.name} Subcategories
+                {category.name}{' '}
+                <span className="italic text-[#F08070]">Subcategories</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#524E4A]">
+            <p className="max-w-md text-sm text-[#292824]/80">
               Select a subcategory below to explore guides focused specifically on that
               topic.
             </p>
@@ -245,14 +225,13 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                   key={subcategory.id}
                   subcategory={subcategory}
                   categoryName={category.name}
-                  accentTone={index % 2 === 0 ? 'sage' : 'rose'}
                   indexNumber={index + 1}
                 />
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border-2 border-[#849087]/50 bg-[#FAF6F1] p-8 text-center">
-              <p className="font-editorial text-2xl font-semibold text-[#4E5E52]">
+            <div className="rounded-2xl border border-[#708050]/30 bg-[#FFFFFF] p-8 text-center">
+              <p className="font-editorial text-2xl font-semibold text-[#708050]">
                 {category.name} subcategories are coming soon.
               </p>
             </div>
@@ -263,25 +242,20 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       {/* Latest Articles Across This Category */}
       <section
         aria-labelledby="category-articles-heading"
-        className="bg-[#FAF6F1] py-14 sm:py-16"
+        className="bg-[#FFFFFF] py-14 sm:py-16 border-b border-[#292824]/10"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <p
-                className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
-                  isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
-                }`}
-              >
+              <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#F08070]">
                 Published Guides
               </p>
               <h2
                 id="category-articles-heading"
-                className={`font-editorial text-3xl sm:text-4xl font-semibold ${
-                  isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
-                }`}
+                className="font-editorial text-3xl sm:text-4xl font-semibold text-[#708050]"
               >
-                Latest {category.name} Articles
+                Latest {category.name}{' '}
+                <span className="italic text-[#F08070]">Articles</span>
               </h2>
             </div>
 
@@ -290,13 +264,13 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                 {subcategories.slice(0, 3).map((sub, idx) => (
                   <span key={sub.id} className="inline-flex items-center gap-3">
                     {idx > 0 && (
-                      <span aria-hidden="true" className="text-[#849087]">
+                      <span aria-hidden="true" className="text-[#F08070]">
                         ·
                       </span>
                     )}
                     <Link
                       to={getSubcategoryPath(category.slug, sub.slug)}
-                      className="text-[#4E5E52] hover:text-[#B85551] underline decoration-[#849087]/45 underline-offset-4 transition-colors"
+                      className="text-[#708050] hover:text-[#F08070] underline decoration-[#708050]/40 hover:decoration-[#F08070] underline-offset-4 transition-colors"
                     >
                       {sub.name}
                     </Link>
@@ -308,17 +282,13 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
 
           {articles.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {articles.map((article, index) => (
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                  accentTone={index % 2 === 0 ? 'sage' : 'rose'}
-                />
+              {articles.map((article) => (
+                <ArticleCard key={article.id} article={article} />
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border-2 border-[#849087]/50 bg-[#FFFDF9] p-8 text-center">
-              <p className="font-editorial text-2xl font-semibold text-[#4E5E52]">
+            <div className="rounded-2xl border border-[#708050]/30 bg-[#FFFFFF] p-8 text-center">
+              <p className="font-editorial text-2xl font-semibold text-[#708050]">
                 New {category.name} articles are coming soon.
               </p>
             </div>
@@ -326,36 +296,27 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
         </div>
       </section>
 
-      {/* Complementary Brand Band: More Beauty Categories */}
+      {/* More Beauty Categories */}
       <section
         aria-labelledby="more-categories-heading"
-        className={`py-14 sm:py-16 border-t-2 ${
-          isSageBanner
-            ? 'bg-[#FADBD8] border-[#F8A29E]'
-            : 'bg-[#DCE4DE] border-[#849087]'
-        }`}
+        className="bg-[#FFFFFF] py-14 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-1.5">
-            <p
-              className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
-                isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
-              }`}
-            >
+            <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#F08070]">
               Continue Exploring
             </p>
             <h2
               id="more-categories-heading"
-              className={`font-editorial text-2xl sm:text-3xl font-semibold ${
-                isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
-              }`}
+              className="font-editorial text-2xl sm:text-3xl font-semibold text-[#708050]"
             >
-              More Beauty Categories
+              More Beauty{' '}
+              <span className="italic text-[#F08070]">Categories</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {otherCategories.map((item, idx) => {
+            {otherCategories.map((item) => {
               const itemSubCount = contentRepository.getSubcategoriesByCategory(
                 item.slug
               ).length;
@@ -363,39 +324,19 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                 <Link
                   key={item.slug}
                   to={getCategoryPath(item.slug)}
-                  className={`group flex items-center justify-between gap-6 rounded-2xl border-2 bg-[#FFFDF9] p-6 shadow-xs transition-colors duration-150 ${
-                    idx === 0
-                      ? 'border-[#849087] hover:border-[#F8A29E]'
-                      : 'border-[#F8A29E] hover:border-[#849087]'
-                  }`}
+                  className="group flex items-center justify-between gap-6 rounded-2xl border border-[#292824]/12 bg-[#FFFFFF] p-6 shadow-[0_6px_22px_-12px_rgba(41,40,36,0.12)] transition-all duration-150 hover:border-[#F08070]"
                 >
                   <div className="space-y-1.5">
-                    <p
-                      className={`text-xs font-bold tabular-nums ${
-                        idx === 0 ? 'text-[#4E5E52]' : 'text-[#B85551]'
-                      }`}
-                    >
+                    <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#708050] tabular-nums">
                       {itemSubCount}{' '}
                       {itemSubCount === 1 ? 'Subcategory' : 'Subcategories'}
                     </p>
-                    <h3
-                      className={`font-editorial text-2xl font-semibold transition-colors ${
-                        idx === 0
-                          ? 'text-[#B85551] group-hover:text-[#4E5E52]'
-                          : 'text-[#4E5E52] group-hover:text-[#B85551]'
-                      }`}
-                    >
+                    <h3 className="font-editorial text-2xl font-semibold text-[#292824] transition-colors group-hover:text-[#F08070]">
                       {item.name}
                     </h3>
-                    <p className="text-sm text-[#3F3C38]">{item.shortIntro}</p>
+                    <p className="text-sm text-[#292824]/80">{item.shortIntro}</p>
                   </div>
-                  <span
-                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${
-                      idx === 0
-                        ? 'bg-[#6E7D72] text-white group-hover:bg-[#F8A29E] group-hover:text-[#262422]'
-                        : 'bg-[#F8A29E] text-[#262422] group-hover:bg-[#6E7D72] group-hover:text-white'
-                    }`}
-                  >
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#708050] bg-[#708050] text-[#FFFFFF] transition-colors group-hover:border-[#F08070] group-hover:bg-[#F08070]">
                     <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                   </span>
                 </Link>

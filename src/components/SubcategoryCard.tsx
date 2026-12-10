@@ -7,18 +7,15 @@ import { EditorialImage } from './EditorialImage';
 interface SubcategoryCardProps {
   subcategory: SubcategoryWithMeta;
   categoryName: string;
-  accentTone?: 'sage' | 'rose';
   indexNumber: number;
 }
 
 export function SubcategoryCard({
   subcategory,
   categoryName,
-  accentTone = 'sage',
   indexNumber,
 }: SubcategoryCardProps) {
   const href = getSubcategoryPath(subcategory.category, subcategory.slug);
-  const isRose = accentTone === 'rose';
   const previewImage =
     subcategory.coverImage || subcategory.latestArticle?.coverImage;
   const previewAlt =
@@ -38,29 +35,14 @@ export function SubcategoryCard({
         }`;
 
   return (
-    <article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-[#FFFDF9] shadow-[0_8px_24px_-14px_rgba(78,94,82,0.18)] transition-colors duration-200 ${
-        isRose
-          ? 'border-[#F8A29E] hover:border-[#849087]'
-          : 'border-[#849087] hover:border-[#F8A29E]'
-      }`}
-    >
-      <div
-        className={`h-1.5 w-full ${isRose ? 'bg-[#F8A29E]' : 'bg-[#849087]'}`}
-        aria-hidden="true"
-      />
-
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#292824]/12 bg-[#FFFFFF] shadow-[0_8px_24px_-16px_rgba(41,40,36,0.12)] transition-colors duration-200 hover:border-[#F08070]">
       <Link
         to={href}
         className="flex flex-1 flex-col p-6 space-y-4 focus-visible:outline-none"
       >
         <div className="flex items-center gap-4">
           {previewImage ? (
-            <div
-              className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FAF6F1] ${
-                isRose ? 'border-[#F8A29E]/80' : 'border-[#849087]/75'
-              }`}
-            >
+            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#708050]/25 bg-[#FFFFFF]">
               <EditorialImage
                 src={previewImage}
                 alt={previewAlt}
@@ -73,16 +55,12 @@ export function SubcategoryCard({
           ) : (
             <div
               aria-hidden="true"
-              className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border-2 select-none ${
-                isRose
-                  ? 'bg-[#FADBD8] border-[#F8A29E] text-[#B85551]'
-                  : 'bg-[#DCE4DE] border-[#849087] text-[#4E5E52]'
-              }`}
+              className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border border-[#708050]/35 bg-[#FFFFFF] select-none transition-colors group-hover:border-[#F08070]"
             >
-              <span className="font-editorial text-xl font-semibold leading-none">
+              <span className="font-editorial text-xl font-semibold leading-none text-[#708050] group-hover:text-[#F08070] transition-colors">
                 {subcategory.name.charAt(0)}
               </span>
-              <span className="mt-0.5 font-sans text-[10px] font-bold tracking-[0.14em] tabular-nums opacity-80">
+              <span className="mt-0.5 font-sans text-[10px] font-semibold tracking-[0.14em] tabular-nums text-[#292824]/70">
                 {String(indexNumber).padStart(2, '0')}
               </span>
             </div>
@@ -90,43 +68,31 @@ export function SubcategoryCard({
 
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span
-                className={`font-bold ${
-                  isRose ? 'text-[#4E5E52]' : 'text-[#B85551]'
-                }`}
-              >
+              <span className="font-semibold text-[#708050]">
                 {categoryName}
               </span>
-              <span aria-hidden="true" className="text-[#C9A474]">
+              <span aria-hidden="true" className="text-[#F08070]">
                 ·
               </span>
-              <span className="font-semibold text-[#524E4A] tabular-nums">
+              <span className="font-medium text-[#292824]/75 tabular-nums">
                 {articleLabel}
               </span>
             </div>
 
-            <h3
-              className={`font-editorial text-2xl sm:text-[1.65rem] font-semibold leading-tight transition-colors ${
-                isRose
-                  ? 'text-[#B85551] group-hover:text-[#4E5E52]'
-                  : 'text-[#4E5E52] group-hover:text-[#B85551]'
-              }`}
-            >
+            <h3 className="font-editorial text-2xl sm:text-[1.65rem] font-semibold leading-tight text-[#292824] group-hover:text-[#F08070] transition-colors">
               {subcategory.name}
             </h3>
           </div>
         </div>
 
-        <p className="flex-1 text-sm leading-relaxed text-[#3F3C38]">
+        <p className="flex-1 text-sm leading-relaxed text-[#292824]/85">
           {subcategory.description}
         </p>
 
-        <div className="pt-4 border-t border-[#849087]/20 flex items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#292824]/10 flex items-center justify-between gap-3">
           <span
-            className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
-              isRose
-                ? 'bg-[#F8A29E] text-[#262422] border border-[#E68A85] group-hover:bg-[#6E7D72] group-hover:text-white group-hover:border-[#6E7D72]'
-                : 'bg-[#6E7D72] text-white border border-[#6E7D72] group-hover:bg-[#F8A29E] group-hover:text-[#262422] group-hover:border-[#E68A85]'
+            className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap ${
+              subcategory.articleCount > 0 ? 'btn-primary' : 'btn-secondary'
             }`}
           >
             <span>

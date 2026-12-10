@@ -1,24 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Official Primary Brand Colours — Equal Importance */
-  --color-brand-sage: #849087;
-  --color-brand-sage-btn: #6E7D72;
-  --color-brand-sage-deep: #4E5E52;
-  --color-brand-sage-band: #DCE4DE;
-  --color-brand-sage-footer: #6A796E;
-
-  --color-brand-rose: #F8A29E;
-  --color-brand-rose-hover: #F28B86;
-  --color-brand-rose-text: #B85551;
-  --color-brand-rose-band: #FADBD8;
-
-  /* Supporting Neutrals & Subtle Logo Gold */
-  --color-brand-gold: #C9A474;
-  --color-brand-ivory: #FFFDF9;
-  --color-brand-cream: #FAF6F1;
-  --color-brand-ink: #262422;
-  --color-brand-muted: #524E4A;
+  /* Final Official GORGEOUS 4-Colour Palette */
+  --color-brand-peach: #F08070;
+  --color-brand-sage: #708050;
+  --color-brand-white: #FFFFFF;
+  --color-brand-black: #292824;
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -28,8 +15,8 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: var(--color-brand-ink);
-    background-color: var(--color-brand-cream);
+    color: var(--color-brand-black);
+    background-color: var(--color-brand-white);
   }
 
   h1,
@@ -40,7 +27,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-sage-deep);
+    outline: 2px solid var(--color-brand-sage);
     outline-offset: 2px;
   }
 }
@@ -49,17 +36,29 @@
   text-wrap: balance;
 }
 
-.hairline-gold {
-  background: linear-gradient(
-    90deg,
-    rgba(201, 164, 116, 0.2) 0%,
-    #d6b282 50%,
-    rgba(201, 164, 116, 0.2) 100%
-  );
+/* Consistent Sitewide Brand Buttons */
+.btn-primary {
+  background-color: #708050;
+  color: #FFFFFF;
+  border: 1.5px solid #708050;
+  transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
 }
 
-.brand-ribbon-bar {
-  background: linear-gradient(90deg, #849087 0%, #849087 42%, #d6b282 50%, #f8a29e 58%, #f8a29e 100%);
+.btn-primary:hover {
+  border-color: #F08070;
+  box-shadow: 0 0 0 1px #F08070;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #708050;
+  border: 1.5px solid #708050;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: #F08070;
+  color: #F08070;
 }
 
 @media (prefers-reduced-motion: reduce) {

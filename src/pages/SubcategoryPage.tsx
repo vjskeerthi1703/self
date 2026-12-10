@@ -46,7 +46,6 @@ export function SubcategoryPage({
 
   const categoryPath = getCategoryPath(category.slug);
   const subcategoryPath = getSubcategoryPath(category.slug, subcategory.slug);
-  const isSageBanner = categorySlug === 'hair';
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: 'Home', href: '/' },
@@ -97,22 +96,16 @@ export function SubcategoryPage({
   });
 
   return (
-    <div>
-      {/* Prominent Brand-Coloured Subcategory Header */}
-      <section
-        className={
-          isSageBanner
-            ? 'bg-[#DCE4DE] border-b-2 border-[#849087]'
-            : 'bg-[#FADBD8] border-b-2 border-[#F8A29E]'
-        }
-      >
+    <div className="bg-[#FFFFFF]">
+      {/* Pure White Editorial Subcategory Header */}
+      <section className="bg-[#FFFFFF] border-b border-[#292824]/10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Breadcrumbs items={breadcrumbs} />
 
             <Link
               to={categoryPath}
-              className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#4E5E52] hover:text-[#B85551] transition-colors whitespace-nowrap"
+              className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#708050] hover:text-[#F08070] transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to {category.name}</span>
@@ -120,28 +113,20 @@ export function SubcategoryPage({
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <p
-              className={`font-sans text-xs font-bold tracking-[0.16em] uppercase ${
-                isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
-              }`}
-            >
+            <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#F08070]">
               {category.name} → {subcategory.name}
             </p>
-            <h1
-              className={`font-editorial text-4xl sm:text-5xl font-semibold text-balance ${
-                isSageBanner ? 'text-[#4E5E52]' : 'text-[#B85551]'
-              }`}
-            >
+            <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#708050] text-balance">
               {subcategory.name}
             </h1>
             <div className="flex items-center gap-2" aria-hidden="true">
-              <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
-              <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
+              <span className="h-[2px] w-10 bg-[#708050]" />
+              <span className="h-[2px] w-10 bg-[#F08070]" />
             </div>
-            <p className="text-base sm:text-lg leading-relaxed text-[#262422]">
+            <p className="text-base sm:text-lg leading-relaxed text-[#292824]">
               {subcategory.description}
             </p>
-            <p className="text-xs font-bold text-[#4E5E52] tabular-nums">
+            <p className="text-xs font-bold text-[#708050] tabular-nums">
               {articles.length === 0
                 ? 'No published articles yet'
                 : `${articles.length} ${
@@ -156,13 +141,13 @@ export function SubcategoryPage({
       {siblingSubcategories.length > 1 && (
         <nav
           aria-label={`${category.name} subcategories`}
-          className="bg-[#F3EBE1] border-b border-[#849087]/25"
+          className="bg-[#FFFFFF] border-b border-[#292824]/10"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 to={categoryPath}
-                className="inline-flex min-h-[40px] items-center rounded-lg border border-[#849087]/40 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#4E5E52] whitespace-nowrap transition-colors hover:bg-[#F8A29E]/25 hover:text-[#B85551] hover:border-[#F8A29E]"
+                className="inline-flex min-h-[40px] items-center rounded-lg border border-[#708050]/40 bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#292824] whitespace-nowrap transition-colors hover:border-[#F08070] hover:text-[#F08070]"
               >
                 All {category.name}
               </Link>
@@ -176,14 +161,14 @@ export function SubcategoryPage({
                     aria-current={isActive ? 'page' : undefined}
                     className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg border px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'bg-[#6E7D72] border-[#6E7D72] text-white'
-                        : 'bg-white border-[#849087]/35 text-[#4E5E52] hover:bg-[#F8A29E]/25 hover:text-[#B85551] hover:border-[#F8A29E]'
+                        ? 'bg-[#708050] border-[#708050] text-[#FFFFFF]'
+                        : 'bg-[#FFFFFF] border-[#292824]/15 text-[#292824] hover:border-[#F08070] hover:text-[#F08070]'
                     }`}
                   >
                     <span>{item.name}</span>
                     <span
                       className={`text-xs tabular-nums ${
-                        isActive ? 'text-[#FFD5D2]' : 'text-[#524E4A]'
+                        isActive ? 'text-[#FFFFFF]/85' : 'text-[#708050]'
                       }`}
                     >
                       ({item.articleCount})
@@ -199,55 +184,61 @@ export function SubcategoryPage({
       {/* Subcategory Articles OR Professional Editorial Empty State */}
       <section
         aria-labelledby="subcategory-content-heading"
-        className="bg-[#FAF6F1] py-14 sm:py-16"
+        className="bg-[#FFFFFF] py-14 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <h2
             id="subcategory-content-heading"
-            className={`font-editorial text-2xl sm:text-3xl font-semibold ${
-              isSageBanner ? 'text-[#B85551]' : 'text-[#4E5E52]'
-            }`}
+            className="font-editorial text-2xl sm:text-3xl font-semibold text-[#708050]"
           >
-            {articles.length > 0
-              ? `Latest ${subcategory.name} Articles`
-              : `${subcategory.name} Guides`}
+            {articles.length > 0 ? (
+              <>
+                Latest {subcategory.name}{' '}
+                <span className="italic text-[#F08070]">Articles</span>
+              </>
+            ) : (
+              <>
+                {subcategory.name}{' '}
+                <span className="italic text-[#F08070]">Guides</span>
+              </>
+            )}
           </h2>
 
           {articles.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {articles.map((article, index) => (
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                  accentTone={index % 2 === 0 ? 'sage' : 'rose'}
-                />
+              {articles.map((article) => (
+                <ArticleCard key={article.id} article={article} />
               ))}
             </div>
           ) : (
-            <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border-2 border-[#849087] bg-[#FAF6F1] shadow-[0_10px_28px_-16px_rgba(78,94,82,0.18)]">
-              <div className="h-1.5 w-full brand-ribbon-bar" aria-hidden="true" />
+            <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#708050]/35 bg-[#FFFFFF] shadow-[0_8px_24px_-14px_rgba(41,40,36,0.12)]">
+              <div className="h-1 w-full bg-[#F08070]" aria-hidden="true" />
               <div className="p-8 sm:p-12 text-center space-y-5">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#F8A29E] bg-[#FADBD8] text-[#B85551]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F08070] bg-[#FFFFFF] text-[#F08070]">
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </div>
 
                 <div className="space-y-2.5">
-                  <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#4E5E52]">
+                  <p className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#708050]">
                     {category.name} · {subcategory.name}
                   </p>
-                  <h3 className="font-editorial text-3xl font-semibold text-[#B85551] text-balance">
-                    New {subcategory.name} Articles Coming Soon
+                  <h3 className="font-editorial text-3xl font-semibold text-[#708050] text-balance">
+                    New{' '}
+                    <span className="italic text-[#F08070]">
+                      {subcategory.name}
+                    </span>{' '}
+                    Articles Coming Soon
                   </h3>
                 </div>
 
                 <div className="flex items-center justify-center gap-2" aria-hidden="true">
-                  <span className="h-[2.5px] w-10 rounded-full bg-[#849087]" />
-                  <span className="h-[2.5px] w-10 rounded-full bg-[#F8A29E]" />
+                  <span className="h-[2px] w-10 bg-[#708050]" />
+                  <span className="h-[2px] w-10 bg-[#F08070]" />
                 </div>
 
-                <p className="text-sm sm:text-base leading-relaxed text-[#3F3C38]">
+                <p className="text-sm sm:text-base leading-relaxed text-[#292824]">
                   We are curating clear, practical guides for{' '}
-                  <span className="font-semibold text-[#262422]">
+                  <span className="font-semibold text-[#708050]">
                     {subcategory.name}
                   </span>
                   . As soon as new articles are added to this subcategory, they will appear
@@ -257,7 +248,7 @@ export function SubcategoryPage({
                 <div className="pt-3 flex flex-wrap items-center justify-center gap-4">
                   <Link
                     to={categoryPath}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85]"
+                    className="btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
                   >
                     <ArrowLeft className="h-4 w-4" />
                     <span>Back to {category.name}</span>
@@ -266,7 +257,7 @@ export function SubcategoryPage({
                   {populatedSibling && (
                     <Link
                       to={getSubcategoryPath(category.slug, populatedSibling.slug)}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#F8A29E] border border-[#E68A85] px-5 py-2.5 text-sm font-semibold text-[#262422] whitespace-nowrap transition-colors hover:bg-[#6E7D72] hover:text-white hover:border-[#6E7D72]"
+                      className="btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
                     >
                       <span>Explore {populatedSibling.name}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -279,10 +270,10 @@ export function SubcategoryPage({
 
           {/* Clear Return Action at Bottom of Subcategory Page */}
           {articles.length > 0 && (
-            <div className="pt-8 border-t-2 border-[#F8A29E]/45 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-8 border-t border-[#292824]/10 flex flex-wrap items-center justify-between gap-4">
               <Link
                 to={categoryPath}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#6E7D72] border border-[#6E7D72] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#F8A29E] hover:text-[#262422] hover:border-[#E68A85]"
+                className="btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back to All {category.name} Subcategories</span>
@@ -290,7 +281,7 @@ export function SubcategoryPage({
 
               <Link
                 to="/"
-                className="inline-flex min-h-[44px] items-center rounded-lg bg-[#F8A29E] border border-[#E68A85] px-5 py-2.5 text-sm font-semibold text-[#262422] whitespace-nowrap transition-colors hover:bg-[#6E7D72] hover:text-white hover:border-[#6E7D72]"
+                className="btn-secondary inline-flex min-h-[44px] items-center rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
               >
                 Return to Home
               </Link>

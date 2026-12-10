@@ -28,11 +28,11 @@ export function EditorialImage({
       <div
         role="img"
         aria-label={alt}
-        className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#FAF6F1] via-[#FDF1F0] to-[#F3EDE6] p-6 text-center"
+        className="flex h-full w-full items-center justify-center bg-[#FFFFFF] border border-[#708050]/20 p-6 text-center"
       >
         <div className="space-y-2">
-          <div className="mx-auto h-px w-10 bg-[#F8A29E]" />
-          <p className="font-editorial text-lg italic text-[#435046]">{fallbackLabel}</p>
+          <div className="mx-auto h-[2px] w-10 bg-[#F08070]" />
+          <p className="font-editorial text-lg italic text-[#708050]">{fallbackLabel}</p>
         </div>
       </div>
     );

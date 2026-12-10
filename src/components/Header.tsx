@@ -35,13 +35,11 @@ export function Header() {
   const isCategoryActive = (slug: CategorySlug) =>
     pathname === `/${slug}` || pathname.startsWith(`/${slug}/`);
 
-  // Close menus whenever route changes
   useEffect(() => {
     setOpenDropdown(null);
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Close desktop dropdown on outside click or Escape key
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -102,9 +100,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF6F1]/98 backdrop-blur-sm border-b-2 border-[#849087]/55 shadow-[0_3px_18px_-10px_rgba(78,94,82,0.22)]">
-      <div className="h-1 w-full brand-ribbon-bar" aria-hidden="true" />
-
+    <header className="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#292824]/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between gap-8">
           <Link
@@ -126,30 +122,22 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation with Dynamic Subcategory Dropdowns */}
+          {/* Desktop Navigation: Home | Skin | Hair | Makeup */}
           <nav
             ref={navRef}
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-2 lg:gap-4"
+            className="hidden md:flex items-center gap-3 lg:gap-4"
           >
             <Link
               to="/"
               aria-current={isHomeActive ? 'page' : undefined}
-              className={`group relative px-4 py-2 rounded-lg text-sm font-semibold tracking-wide whitespace-nowrap shrink-0 transition-all duration-150 ${
+              className={`px-4 py-2 rounded-lg text-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 isHomeActive
-                  ? 'bg-[#F8A29E]/35 text-[#3B4B40] border border-[#F8A29E]'
-                  : 'text-[#4E5E52] border border-transparent hover:bg-[#F8A29E]/22 hover:text-[#B85551]'
+                  ? 'bg-[#708050] text-[#FFFFFF]'
+                  : 'text-[#292824] hover:text-[#F08070]'
               }`}
             >
               Home
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-3 bottom-1 h-[2.5px] rounded-full transition-all duration-150 ${
-                  isHomeActive
-                    ? 'bg-[#849087] opacity-100'
-                    : 'bg-[#F8A29E] opacity-0 group-hover:opacity-100'
-                }`}
-              />
             </Link>
 
             {CATEGORY_NAV_ITEMS.map((item) => {
@@ -173,26 +161,20 @@ export function Header() {
                     aria-expanded={isOpen}
                     aria-controls={dropdownId}
                     aria-haspopup="true"
-                    className={`group relative inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer ${
-                      active || isOpen
-                        ? 'bg-[#F8A29E]/35 text-[#3B4B40] border border-[#F8A29E]'
-                        : 'text-[#4E5E52] border border-transparent hover:bg-[#F8A29E]/22 hover:text-[#B85551]'
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                      active
+                        ? 'bg-[#708050] text-[#FFFFFF]'
+                        : isOpen
+                          ? 'text-[#F08070]'
+                          : 'text-[#292824] hover:text-[#F08070]'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-[#B85551]' : 'text-[#6E7D72]'
-                      }`}
+                        isOpen ? 'rotate-180' : ''
+                      } ${active ? 'text-[#FFFFFF]' : 'text-current'}`}
                       aria-hidden="true"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-3 bottom-1 h-[2.5px] rounded-full transition-all duration-150 ${
-                        active || isOpen
-                          ? 'bg-[#849087] opacity-100'
-                          : 'bg-[#F8A29E] opacity-0 group-hover:opacity-100'
-                      }`}
                     />
                   </button>
 
@@ -203,29 +185,33 @@ export function Header() {
                       aria-label={`${item.label} subcategories`}
                       className="absolute left-0 top-full pt-2 w-64 z-50"
                     >
-                      <div className="overflow-hidden rounded-xl border-2 border-[#849087]/65 bg-[#FAF6F1] shadow-[0_14px_34px_-12px_rgba(78,94,82,0.28)]">
-                        <div className="h-1 w-full brand-ribbon-bar" aria-hidden="true" />
-
+                      <div className="overflow-hidden rounded-xl border border-[#708050]/25 bg-[#FFFFFF] shadow-[0_12px_32px_-12px_rgba(41,40,36,0.14)]">
                         <div className="p-2 space-y-0.5">
                           <Link
                             to={getCategoryPath(item.slug)}
                             role="menuitem"
                             onClick={() => setOpenDropdown(null)}
-                            className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                            className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                               pathname === item.to
-                                ? 'bg-[#DCE4DE] text-[#3B4B40]'
-                                : 'text-[#4E5E52] hover:bg-[#F8A29E]/25 hover:text-[#B85551]'
+                                ? 'bg-[#708050] text-[#FFFFFF]'
+                                : 'text-[#292824] hover:text-[#F08070]'
                             }`}
                           >
                             <span>All {item.label}</span>
-                            <span className="text-[11px] font-medium text-[#524E4A]">
+                            <span
+                              className={`text-[11px] ${
+                                pathname === item.to
+                                  ? 'text-[#FFFFFF]/85'
+                                  : 'text-[#708050]'
+                              }`}
+                            >
                               Overview
                             </span>
                           </Link>
 
                           {subcategories.length > 0 && (
                             <div
-                              className="my-1.5 h-px bg-[#849087]/25"
+                              className="my-1.5 h-px bg-[#292824]/10"
                               aria-hidden="true"
                             />
                           )}
@@ -241,12 +227,18 @@ export function Header() {
                                 onClick={() => setOpenDropdown(null)}
                                 className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                                   isSubActive
-                                    ? 'bg-[#F8A29E]/35 text-[#3B4B40] font-semibold'
-                                    : 'text-[#262422] hover:bg-[#F8A29E]/22 hover:text-[#B85551]'
+                                    ? 'bg-[#708050] text-[#FFFFFF]'
+                                    : 'text-[#292824] hover:text-[#F08070]'
                                 }`}
                               >
                                 <span className="truncate">{sub.name}</span>
-                                <span className="shrink-0 text-xs text-[#524E4A] tabular-nums">
+                                <span
+                                  className={`shrink-0 text-xs tabular-nums ${
+                                    isSubActive
+                                      ? 'text-[#FFFFFF]/85'
+                                      : 'text-[#708050]'
+                                  }`}
+                                >
                                   {sub.articleCount > 0 ? sub.articleCount : 'Soon'}
                                 </span>
                               </Link>
@@ -264,7 +256,7 @@ export function Header() {
           <button
             type="button"
             onClick={handleMobileDrawerToggle}
-            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#849087]/40 bg-[#DCE4DE]/60 text-[#3B4B40] hover:bg-[#F8A29E]/35 hover:border-[#F8A29E] transition-colors"
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#708050]/35 bg-[#FFFFFF] text-[#292824] hover:border-[#F08070] hover:text-[#F08070] transition-colors"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -274,28 +266,25 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer with Expandable Dynamic Subcategory Dropdowns */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#849087]/35 bg-[#FAF6F1]"
+          className="md:hidden border-t border-[#292824]/10 bg-[#FFFFFF]"
         >
           <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1.5">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
               aria-current={isHomeActive ? 'page' : undefined}
-              className={`flex min-h-[44px] items-center justify-between px-4 py-2.5 text-base font-semibold rounded-lg border transition-colors ${
+              className={`flex min-h-[44px] items-center justify-between px-4 py-2.5 text-base font-medium rounded-lg transition-colors ${
                 isHomeActive
-                  ? 'bg-[#F8A29E]/35 border-[#F8A29E] text-[#3B4B40]'
-                  : 'border-transparent text-[#4E5E52] hover:bg-[#F8A29E]/20 hover:text-[#B85551]'
+                  ? 'bg-[#708050] text-[#FFFFFF]'
+                  : 'text-[#292824] hover:text-[#F08070]'
               }`}
             >
               <span>Home</span>
-              {isHomeActive && (
-                <span className="text-xs font-semibold text-[#B85551]">Active</span>
-              )}
             </Link>
 
             {CATEGORY_NAV_ITEMS.map((item) => {
@@ -309,7 +298,7 @@ export function Header() {
               return (
                 <div
                   key={item.slug}
-                  className="rounded-lg border border-[#849087]/20 bg-[#FFFDF9]/75 overflow-hidden"
+                  className="rounded-lg border border-[#292824]/10 bg-[#FFFFFF] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -320,17 +309,17 @@ export function Header() {
                     }
                     aria-expanded={isExpanded}
                     aria-controls={mobilePanelId}
-                    className={`flex w-full min-h-[44px] items-center justify-between px-4 py-2.5 text-base font-semibold transition-colors ${
-                      active || isExpanded
-                        ? 'bg-[#F8A29E]/30 text-[#3B4B40]'
-                        : 'text-[#4E5E52] hover:bg-[#F8A29E]/18 hover:text-[#B85551]'
+                    className={`flex w-full min-h-[44px] items-center justify-between px-4 py-2.5 text-base font-medium transition-colors ${
+                      active
+                        ? 'bg-[#708050] text-[#FFFFFF]'
+                        : 'text-[#292824] hover:text-[#F08070]'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
                       className={`h-4 w-4 transition-transform duration-150 ${
-                        isExpanded ? 'rotate-180 text-[#B85551]' : 'text-[#6E7D72]'
-                      }`}
+                        isExpanded ? 'rotate-180' : ''
+                      } ${active ? 'text-[#FFFFFF]' : 'text-[#708050]'}`}
                       aria-hidden="true"
                     />
                   </button>
@@ -338,19 +327,27 @@ export function Header() {
                   {isExpanded && (
                     <div
                       id={mobilePanelId}
-                      className="border-t border-[#849087]/20 bg-[#FAF6F1] px-2 py-2 space-y-1"
+                      className="border-t border-[#292824]/10 bg-[#FFFFFF] px-2 py-2 space-y-1"
                     >
                       <Link
                         to={getCategoryPath(item.slug)}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex min-h-[42px] items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                        className={`flex min-h-[42px] items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                           pathname === item.to
-                            ? 'bg-[#DCE4DE] text-[#3B4B40]'
-                            : 'text-[#4E5E52] hover:bg-[#F8A29E]/20 hover:text-[#B85551]'
+                            ? 'bg-[#708050] text-[#FFFFFF]'
+                            : 'text-[#292824] hover:text-[#F08070]'
                         }`}
                       >
                         <span>All {item.label}</span>
-                        <span className="text-xs text-[#524E4A]">Overview</span>
+                        <span
+                          className={`text-xs ${
+                            pathname === item.to
+                              ? 'text-[#FFFFFF]/85'
+                              : 'text-[#708050]'
+                          }`}
+                        >
+                          Overview
+                        </span>
                       </Link>
 
                       {subcategories.map((sub) => {
@@ -363,12 +360,18 @@ export function Header() {
                             onClick={() => setMobileMenuOpen(false)}
                             className={`flex min-h-[42px] items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                               isSubActive
-                                ? 'bg-[#F8A29E]/35 text-[#3B4B40] font-semibold'
-                                : 'text-[#262422] hover:bg-[#F8A29E]/20 hover:text-[#B85551]'
+                                ? 'bg-[#708050] text-[#FFFFFF]'
+                                : 'text-[#292824] hover:text-[#F08070]'
                             }`}
                           >
                             <span>{sub.name}</span>
-                            <span className="text-xs text-[#524E4A] tabular-nums">
+                            <span
+                              className={`text-xs tabular-nums ${
+                                isSubActive
+                                  ? 'text-[#FFFFFF]/85'
+                                  : 'text-[#708050]'
+                              }`}
+                            >
                               {sub.articleCount > 0 ? sub.articleCount : 'Soon'}
                             </span>
                           </Link>
