@@ -46,6 +46,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
 
   const isSkinHero = categorySlug === 'skin';
   const isHairHero = categorySlug === 'hair';
+  const isMakeupHero = categorySlug === 'makeup';
   const primaryPopulatedSubcategory = subcategories.find(
     (sub) => sub.articleCount > 0
   );
@@ -101,109 +102,69 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     <div className="bg-[#FFFFFF]">
       {/* Category Hero Section */}
       {isSkinHero ? (
-        <section
-          aria-labelledby="skin-hero-heading"
-          className="bg-[#FFFFFF] border-b border-[#292824]/10"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:py-16">
-            {/* Clean Breadcrumb Row */}
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-              <Breadcrumbs items={breadcrumbs} />
-              <p className="text-xs sm:text-sm font-semibold text-[#708050] tabular-nums">
-                {subcategories.length}{' '}
-                {subcategories.length === 1 ? 'Subcategory' : 'Subcategories'}{' '}
-                <span aria-hidden="true" className="text-[#F08070] px-1">
+        <section aria-label="Skin Care Hero" className="bg-[#FFFFFF]">
+          <h1 className="sr-only">
+            Your Skin, Your Beautiful Story — GORGEOUS Skin Care Guides
+          </h1>
+
+          {/* Uploaded Skin Hero Artwork preserved as-is, trimmed cleanly below the static mockup header */}
+          <div className="mx-auto max-w-[1600px] overflow-hidden bg-[#FFFFFF]">
+            <div className="w-full overflow-hidden">
+              <div className="-mt-[8.05%]">
+                <EditorialImage
+                  src={BRAND_ASSETS.skinHero}
+                  alt="Your Skin, Your Beautiful Story — smiling woman with healthy, glowing skin and the quote: Your beauty shines brightest when you feel confident in your own skin."
+                  fallbackLabel="Your Skin, Your Beautiful Story"
+                  loading="eager"
+                  fetchPriority="high"
+                  width={1755}
+                  height={896}
+                  className="block w-full h-auto"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Functional Interactive Action Bar directly anchored to the Skin Hero */}
+          <div className="bg-[#FFFFFF] border-t border-b border-[#292824]/10">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Breadcrumbs items={breadcrumbs} />
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block text-[#F08070]"
+                >
                   ·
                 </span>
-                {articles.length}{' '}
-                {articles.length === 1 ? 'Article' : 'Articles'}
-              </p>
-            </div>
-
-            {/* Two-Column Editorial Hero: Text Left, Uploaded Natural Sunlit Skin Portrait Right */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-center">
-              {/* Left Column: Page Label, Headline, Description, Single-Line Closing Quotation, Actions */}
-              <div className="md:col-span-6 space-y-5 sm:space-y-6">
-                <p className="font-sans text-xs font-bold tracking-[0.2em] uppercase text-[#F08070]">
-                  Skin
+                <p className="text-xs sm:text-sm font-semibold text-[#708050] tabular-nums">
+                  {subcategories.length}{' '}
+                  {subcategories.length === 1 ? 'Subcategory' : 'Subcategories'} ·{' '}
+                  {articles.length}{' '}
+                  {articles.length === 1 ? 'Article' : 'Articles'}
                 </p>
-
-                <h1
-                  id="skin-hero-heading"
-                  className="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.08] tracking-tight text-[#708050] text-balance"
-                >
-                  Your Skin,{' '}
-                  <span className="italic font-semibold text-[#F08070]">
-                    Your Beautiful Story
-                  </span>
-                </h1>
-
-                <div className="flex items-center gap-2" aria-hidden="true">
-                  <span className="h-[2px] w-10 bg-[#708050]" />
-                  <span className="h-[2px] w-10 bg-[#F08070]" />
-                </div>
-
-                <p className="text-base sm:text-[1.0625rem] leading-[1.78] text-[#292824]">
-                  Your skin is a beautiful part of who you are. It protects your
-                  body, reflects your individuality, and adds to your natural
-                  beauty. Healthy, happy skin brings comfort, confidence, and a
-                  sense of self-love.
-                </p>
-
-                {/* Simple Single-Line Closing Quotation */}
-                <div className="flex items-center gap-3 pt-1">
-                  <span
-                    aria-hidden="true"
-                    className="h-[1.5px] w-8 bg-[#F08070] shrink-0"
-                  />
-                  <p className="font-editorial italic text-xl sm:text-2xl font-semibold text-[#708050] sm:whitespace-nowrap">
-                    Healthy skin,{' '}
-                    <span className="text-[#F08070]">happier you.</span>
-                  </p>
-                </div>
-
-                {/* Functional Category Actions */}
-                <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                  <a
-                    href="#skin-subcategories"
-                    onClick={(event) =>
-                      handleSmoothScrollToSection(event, 'skin-subcategories')
-                    }
-                    className="btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
-                  >
-                    <span>Explore Subcategories</span>
-                    <ArrowDown className="h-4 w-4" />
-                  </a>
-
-                  {primaryPopulatedSubcategory && (
-                    <Link
-                      to={getSubcategoryPath(
-                        category.slug,
-                        primaryPopulatedSubcategory.slug
-                      )}
-                      className="btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
-                    >
-                      <span>Browse {primaryPopulatedSubcategory.name}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                </div>
               </div>
 
-              {/* Right Column: Uploaded Skin Hero Portrait in Natural Daylight (Exact Proportions, Zero Distortion) */}
-              <div className="md:col-span-6">
-                <div className="relative w-full aspect-[6/5] overflow-hidden rounded-2xl border border-[#292824]/10 bg-[#FFFFFF] shadow-[0_14px_38px_-18px_rgba(41,40,36,0.18)]">
-                  <EditorialImage
-                    src={BRAND_ASSETS.skinHero}
-                    alt="Smiling woman with healthy, naturally glowing skin in soft warm daylight"
-                    fallbackLabel="Your Skin, Your Beautiful Story"
-                    loading="eager"
-                    fetchPriority="high"
-                    width={1755}
-                    height={896}
-                    className="absolute right-0 bottom-0 w-[194.5%] max-w-none h-auto"
-                  />
-                </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#skin-subcategories"
+                  className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                >
+                  <span>Explore Subcategories</span>
+                  <ArrowDown className="h-4 w-4" />
+                </a>
+
+                {primaryPopulatedSubcategory && (
+                  <Link
+                    to={getSubcategoryPath(
+                      category.slug,
+                      primaryPopulatedSubcategory.slug
+                    )}
+                    className="btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                  >
+                    <span>Browse {primaryPopulatedSubcategory.name}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -267,6 +228,75 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                   className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
                 >
                   <span>Explore Hair Care Tips</span>
+                  <ArrowDown className="h-4 w-4" />
+                </a>
+
+                {primaryPopulatedSubcategory && (
+                  <Link
+                    to={getSubcategoryPath(
+                      category.slug,
+                      primaryPopulatedSubcategory.slug
+                    )}
+                    className="btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                  >
+                    <span>Browse {primaryPopulatedSubcategory.name}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : isMakeupHero ? (
+        <section aria-label="Gorgeous Makeup Hero" className="bg-[#FFFFFF]">
+          <h1 className="sr-only">
+            The Art of Beauty, The Expression of Style — GORGEOUS Makeup Guides
+          </h1>
+
+          {/* Uploaded Makeup Hero Banner preserved completely unchanged with original 1672x941 proportions */}
+          <div className="mx-auto max-w-[1600px] bg-[#FFFFFF]">
+            <div className="w-full overflow-hidden">
+              <EditorialImage
+                src={BRAND_ASSETS.makeupHero}
+                alt="The Art of Beauty, The Expression of Style — Makeup is more than an enhancement; it is an expression of individuality and personal style. A smile is the best makeup a girl can wear."
+                fallbackLabel="The Art of Beauty, The Expression of Style"
+                loading="eager"
+                fetchPriority="high"
+                width={1672}
+                height={941}
+                className="block w-full h-auto"
+              />
+            </div>
+          </div>
+
+          {/* Functional Interactive Action Bar directly anchored below the Makeup Hero */}
+          <div className="bg-[#FFFFFF] border-t border-b border-[#292824]/10">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Breadcrumbs items={breadcrumbs} />
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block text-[#F08070]"
+                >
+                  ·
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-[#708050] tabular-nums">
+                  {subcategories.length}{' '}
+                  {subcategories.length === 1 ? 'Subcategory' : 'Subcategories'} ·{' '}
+                  {articles.length}{' '}
+                  {articles.length === 1 ? 'Article' : 'Articles'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#makeup-subcategories"
+                  onClick={(event) =>
+                    handleSmoothScrollToSection(event, 'makeup-subcategories')
+                  }
+                  className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                >
+                  <span>Explore Subcategories</span>
                   <ArrowDown className="h-4 w-4" />
                 </a>
 

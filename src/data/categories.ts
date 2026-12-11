@@ -5,6 +5,7 @@ export const BRAND_ASSETS = {
   hero: '/assets/aistudio/Sage_and_Coral_Beauty_Care_Design_aa833dc6.png',
   skinHero: '/assets/aistudio/Gorgeous_Skin_Care_Hero_Section_d02366e4.png',
   hairHero: '/assets/aistudio/Gorgeous_Hair__Chosen_with_Care_ae6d70f6.png',
+  makeupHero: '/assets/aistudio/The_Art_of_Beauty_and_Style__1__91d9152d.png',
 } as const;
 
 export const CATEGORIES: CategoryDefinition[] = [
