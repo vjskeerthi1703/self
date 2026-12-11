@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -44,6 +45,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   ];
 
   const isSkinHero = categorySlug === 'skin';
+  const isHairHero = categorySlug === 'hair';
   const primaryPopulatedSubcategory = subcategories.find(
     (sub) => sub.articleCount > 0
   );
@@ -51,6 +53,17 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     subcategories.length >= 3
       ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'
       : 'grid grid-cols-1 md:grid-cols-2 gap-7';
+
+  const handleSmoothScrollToSection = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   usePageSEO({
     title: category.seoTitle,
@@ -155,6 +168,84 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </div>
           </div>
         </section>
+      ) : isHairHero ? (
+        <section aria-label="Gorgeous Hair Hero" className="bg-[#FFFFFF]">
+          <h1 className="sr-only">
+            Gorgeous Hair – Good Hair Doesn&apos;t Happen by Chance, It Happens by Choice
+          </h1>
+
+          {/* Uploaded Hair Hero Banner preserved completely unchanged with original 1755x896 proportions */}
+          <div className="mx-auto max-w-[1600px] bg-[#FFFFFF]">
+            <div className="relative w-full overflow-hidden">
+              <EditorialImage
+                src={BRAND_ASSETS.hairHero}
+                alt="Gorgeous Hair – Good Hair Doesn't Happen by Chance, It Happens by Choice"
+                fallbackLabel="Gorgeous Hair – Good Hair Doesn't Happen by Chance, It Happens by Choice"
+                loading="eager"
+                fetchPriority="high"
+                width={1755}
+                height={896}
+                className="block w-full h-auto"
+              />
+
+              {/* Interactive button overlay aligned precisely over the banner's "Explore Hair Care Tips ->" button */}
+              <a
+                href="#hair-care-tips"
+                onClick={(event) => handleSmoothScrollToSection(event, 'hair-care-tips')}
+                aria-label="Explore Hair Care Tips"
+                title="Explore Hair Care Tips"
+                className="absolute left-[9.4%] top-[66.52%] h-[7.03%] w-[24.62%] rounded-full cursor-pointer transition-all duration-150 hover:bg-[#FFFFFF]/15 hover:ring-2 hover:ring-[#708050] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#708050] focus-visible:ring-offset-2"
+              >
+                <span className="sr-only">Explore Hair Care Tips</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Functional Interactive Action Bar directly anchored to the Hair Hero */}
+          <div className="bg-[#FFFFFF] border-t border-b border-[#292824]/10">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Breadcrumbs items={breadcrumbs} />
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block text-[#F08070]"
+                >
+                  ·
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-[#708050] tabular-nums">
+                  {subcategories.length}{' '}
+                  {subcategories.length === 1 ? 'Subcategory' : 'Subcategories'} ·{' '}
+                  {articles.length}{' '}
+                  {articles.length === 1 ? 'Article' : 'Articles'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#hair-care-tips"
+                  onClick={(event) => handleSmoothScrollToSection(event, 'hair-care-tips')}
+                  className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                >
+                  <span>Explore Hair Care Tips</span>
+                  <ArrowDown className="h-4 w-4" />
+                </a>
+
+                {primaryPopulatedSubcategory && (
+                  <Link
+                    to={getSubcategoryPath(
+                      category.slug,
+                      primaryPopulatedSubcategory.slug
+                    )}
+                    className="btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                  >
+                    <span>Browse {primaryPopulatedSubcategory.name}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
       ) : (
         <section className="bg-[#FFFFFF] border-b border-[#292824]/10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
@@ -194,7 +285,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
 
       {/* Dynamic Subcategories Grid (Strictly Scoped to Selected Main Category) */}
       <section
-        id={`${category.slug}-subcategories`}
+        id={isHairHero ? 'hair-care-tips' : `${category.slug}-subcategories`}
         aria-labelledby="category-subcategories-heading"
         className="bg-[#FFFFFF] py-14 sm:py-16 border-b border-[#292824]/10 scroll-mt-20"
       >
